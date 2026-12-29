@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3D motion planning for changing goals | Cheng-Han Yu</title>
-  <meta name="description" content="I built a weighted A* planner that checks the entire path between waypoints and reuses earlier search results when the goal moves.">
+  <meta name="description" content="I built a weighted A* planner that checks for collisions along each path segment. By reusing previous search results, it averaged 29 ms per replan across seven goal changes in the E6 simulation.">
   <meta name="author" content="Cheng-Han Yu">
   <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/3d-motion-planning.html">
   <meta property="og:title" content="3D motion planning for changing goals | Cheng-Han Yu">
-  <meta property="og:description" content="I built a weighted A* planner that checks the entire path between waypoints and reuses earlier search results when the goal moves.">
+  <meta property="og:description" content="I built a weighted A* planner that checks for collisions along each path segment. By reusing previous search results, it averaged 29 ms per replan across seven goal changes in the E6 simulation.">
   <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/3d-motion-planning.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/images/projects/details/planning-e2-maze.png">
@@ -41,7 +41,7 @@
   <a class="project-back" href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to portfolio</a>
   <header class="project-hero"><p class="section-eyebrow">ECE 276B · PATH PLANNING</p>
 <h1>3D motion planning for changing goals</h1>
-<p class="project-lede">I built a weighted A* planner that checks the entire path between waypoints and reuses earlier search results when the goal moves.</p>
+<p class="project-lede">I built a weighted A* planner that checks for collisions along each path segment. By reusing previous search results, it averaged 29 ms per replan across seven goal changes in the E6 simulation.</p>
 <p class="project-meta">UC San Diego · ECE 276B · Weighted A* · Continuous collision checks · Replanning</p>
 <div class="project-actions"><a class="project-action project-action--primary" href="https://github.com/michaelyuuu/ECE-276B_3D-Motion-Planning" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a></div></header>
 <figure class="project-visual"><img src="../images/projects/planning-e2-route.gif" alt="Animated replay of a planned 3D route through the E2 maze, with top view and altitude profile" loading="lazy" decoding="async"><figcaption>Simulated E2 maze route. The blue marker follows the planned path and the right panel shows its height.</figcaption></figure>
@@ -55,13 +55,13 @@
 </ol></section>
 </div>
 <section class="project-section" id="replanning-results">
-  <h2>Eight goals on a fixed map</h2>
-  <p>In each simulation the start stayed fixed and the next goal arrived after the previous query. I counted a path as complete only if it reached the goal and passed collision checks along every segment. The times below cover all eight queries in each scenario.</p>
+  <h2>How long did replanning take?</h2>
+  <p>In each 3D simulation, the map and start stayed fixed while the goal changed seven times. I timed the initial search separately. A path counted as complete only if it reached the goal and passed collision checks along every segment.</p>
   <div class="project-intro-grid">
-    <section class="project-panel"><h3>E6 · Window</h3><p><strong>8 of 8 complete in 0.533 s</strong> with a 10 s budget. After the first search, each goal needed at most 11 new node expansions. The last goal required none.</p></section>
-    <section class="project-panel"><h3>E7 · Room</h3><p><strong>3 of 8 complete in 0.724 s</strong> with a 1 s budget. Five queries returned collision-checked partial paths when their individual time limits expired.</p></section>
+    <section class="project-panel"><h3>E6 · Window</h3><p><strong>29 ms average replanning latency.</strong> The first path took 330.2 ms. The next seven took 203.0 ms combined, ranging from 9.6 to 42.5 ms each. All eight paths reached their goals within the 10 s budget.</p></section>
+    <section class="project-panel"><h3>E7 · Room</h3><p><strong>3 of 8 paths reached the goal.</strong> With a 1 s budget on a different map, five queries returned collision-checked partial paths when their individual time limits expired. Total planning time was 724.1 ms.</p></section>
   </div>
-  <p>Reusing previous searches helped most when the next goal was near an explored region. In the room, some goals required more search time than the per-query budget allowed.</p>
+  <p>Reusing previous searches helped most when the next goal was near an explored region. In E6 each new goal required at most 11 additional node expansions, and the last required none. In E7 some goals were too far from explored regions to finish within their time limits.</p>
 </section>
 <section class="project-section"><h2>Maze and tower routes</h2>
 <div class="project-gallery">

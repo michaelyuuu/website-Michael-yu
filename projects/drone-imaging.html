@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Finding façade defects from a single drone flight | Cheng-Han Yu</title>
-  <meta name="description" content="I integrated a thermal camera and aligned thermal and RGB imagery from the same flight. In the viewer I built, inspectors can match a hot spot to a specific part of the building and mark it for follow-up.">
+  <meta name="description" content="I integrated a thermal camera and aligned thermal and RGB imagery from a single drone flight. In the interactive 3D viewer I built, inspectors can locate potential façade defects and assess their severity.">
   <meta name="author" content="Cheng-Han Yu">
   <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/drone-imaging.html">
   <meta property="og:title" content="Finding façade defects from a single drone flight | Cheng-Han Yu">
-  <meta property="og:description" content="I integrated a thermal camera and aligned thermal and RGB imagery from the same flight. In the viewer I built, inspectors can match a hot spot to a specific part of the building and mark it for follow-up.">
+  <meta property="og:description" content="I integrated a thermal camera and aligned thermal and RGB imagery from a single drone flight. In the interactive 3D viewer I built, inspectors can locate potential façade defects and assess their severity.">
   <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/drone-imaging.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/media/skyscope/thermal-viewer-poster.jpg">
@@ -42,13 +42,13 @@
   <header class="project-hero">
   <p class="section-eyebrow">Ontaru · SkyScope aerial inspection</p>
   <h1>Finding façade defects from a single drone flight</h1>
-  <p class="project-lede">I integrated a thermal camera and aligned thermal and RGB imagery from the same flight. In the viewer I built, inspectors can match a hot spot to a specific part of the building and mark it for follow-up.</p>
+  <p class="project-lede">I integrated a thermal camera and aligned thermal and RGB imagery from a single drone flight. In the interactive 3D viewer I built, inspectors can locate potential façade defects and assess their severity.</p>
   <p class="project-meta">2026 · RGB and thermal imagery · COLMAP · 3D Gaussian Splatting</p>
   <div class="project-actions"><a class="project-action project-action--primary" href="#demo">Watch the inspection demo <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="project-action" href="#model">Explore the 3D model <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
 </header>
 <section class="project-section" id="demo">
   <h2>Reviewing a suspected defect</h2>
-  <p>In the inspection tool I built, an inspector can swipe between aligned maps, open matching closeups, mark a location, add severity and notes, and export the annotations as GeoJSON.</p>
+  <p>Inspectors can swipe between the thermal and visible-light maps to see where a hot spot falls on the building. They can open matching close-ups, mark the location in 3D and record the severity for follow-up.</p>
 <figure class="project-visual"><video controls playsinline preload="none" poster="../media/skyscope/ortho-annotation-poster.jpg" aria-label="Recorded RGB and thermal orthomosaic comparison with manual defect annotations">
           <source src="../media/skyscope/ortho-annotation-demo.mp4" type="video/mp4">
           Your browser does not support embedded video.
@@ -75,7 +75,7 @@
   <h2>From flight data to a 3D inspection</h2>
   <p>Our team reconstructed a sports arena and a 13-story university dormitory as digital twin prototypes. We used COLMAP to estimate camera poses and 3D Gaussian Splatting to render new viewpoints. I built the browser viewer to explore the reconstruction and mark suspected defects in 3D.</p>
   <div class="project-gallery">
-  <figure class="project-visual"><img src="../media/skyscope/drone-capture-track-apr07.svg" alt="Overhead map of the 285 capture positions from an April 7 flight" decoding="async"><figcaption>The April 7 capture recorded 285 geotagged frames in six minutes. Lines join photo locations in time order. <a href="../media/skyscope/drone-capture-positions-apr07.geojson" download>Download locations (GeoJSON)</a></figcaption></figure><figure class="project-visual"><video controls playsinline preload="none" poster="../media/skyscope/thermal-viewer-poster.jpg" aria-label="SkyScope 3D building viewer with a temperature filter">
+  <figure class="project-visual"><img src="../media/skyscope/drone-capture-track-apr07.svg" alt="Overhead map of the 285 capture positions from an April 7 flight" decoding="async"><figcaption>The April 7 capture recorded 285 geotagged frames in six minutes. Lines join photo locations in time order. <a href="../media/skyscope/drone-capture-positions-apr07.geojson" download>Download flight coordinates</a></figcaption></figure><figure class="project-visual"><video controls playsinline preload="none" poster="../media/skyscope/thermal-viewer-poster.jpg" aria-label="SkyScope 3D building viewer with a temperature filter">
             <source src="../media/skyscope/thermal-viewer-demo.mp4" type="video/mp4">
             Your browser does not support embedded video.
           </video><figcaption>My prototype viewer for reviewing a building in 3D with thermal filters.</figcaption></figure>

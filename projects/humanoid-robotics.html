@@ -108,12 +108,12 @@
     <section class="project-panel"><h3>Keeping the position estimate current</h3>
       <p>Under navigation load, the EKF missed its 50 Hz deadline. I lowered the update rate to 30 Hz and adjusted the wheel yaw-rate variance to account for steering backlash. I also checked joint timestamps before updating the camera transform in TF2.</p>
     </section>
-    <section class="project-panel"><h3>Recording two arms together</h3>
-      <p>Each arm ran its own 100 Hz control loop. I calibrated both grippers and integrated the motor SDK to record demonstrations. When the recorder skipped a frame, it could pair a fresh sample with an old one. I changed it to clear both samples together and added a regression test.</p>
+    <section class="project-panel"><h3>Collecting demonstrations for imitation learning</h3>
+      <p>Each arm ran an independent 100 Hz control loop. I integrated the motor SDK to record synchronized demonstrations of both arms handling laundry. I matched readings from the two arms so a skipped frame would not pair a new reading with an old one.</p>
     </section>
   </div>
 </section>
-<section class="project-section text-block"><h2>Preparing for the next site</h2><p>I used pytest to check how the system handled stale sensor readings without connecting the robot. Drive tests still mattered for measuring drift. I wrote a Jetson setup guide and a pre-demo checklist so the team could repeat the setup at each facility.</p></section>
+<section class="project-section text-block"><h2>Preparing for the next site</h2><p>I used pytest to check how the system handled stale sensor readings before taking the robot out for drive tests. I wrote a Jetson setup guide and a pre-demo checklist so the team could repeat the setup at each facility.</p></section>
   <nav class="project-footer" aria-label="Project navigation">
     <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
     <a href="torque-vectoring.html">Next · Torque vectoring for a 4WD electric racecar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>

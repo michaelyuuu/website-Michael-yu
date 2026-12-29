@@ -76,14 +76,14 @@
           <div class="photo"><img src="images/portfolio/racecar.webp" alt="CAD model of the NTHU Racing electric racecar" decoding="async" loading="lazy"></div>
           <p class="eyebrow">NTHU Racing / Controls</p>
           <h3 id="title-racecar">EV torque vectoring <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
-          <p>I wrote the C++ controller for a 4WD electric racecar and helped cut skidpad time by 10% through track testing and tuning.</p>
+          <p>I wrote the C++ controller for a 4WD electric racecar. Our skidpad times showed roughly 10% higher average cornering speed.</p>
           <span class="tools">STM32 · Embedded C++ · EKF</span>
         </a>
         <a id="skyscope" class="feature" href="projects/drone-imaging.html" aria-labelledby="title-skyscope">
           <div class="photo"><img src="media/skyscope/thermal-viewer-poster.jpg" alt="A reconstructed building in the thermal inspection viewer" decoding="async" loading="lazy"></div>
           <p class="eyebrow">SkyScope / Computer vision</p>
           <h3 id="title-skyscope">Thermal drone inspection <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
-          <p>I aligned thermal and RGB images from one flight so inspectors could locate and mark suspected defects in 3D.</p>
+          <p>I combined thermal and RGB images from one flight so inspectors could locate suspected defects in 3D and assess their severity.</p>
           <span class="tools">COLMAP · 3D Gaussian Splatting</span>
         </a>
       </div>
@@ -105,7 +105,7 @@
         <li id="slam-project" data-area="Estimation"><a href="projects/lidar-slam.html"><span class="eyebrow">Estimation</span><strong>LiDAR SLAM and loop closure</strong><span class="summary">Verified scan matches with ICP and optimized the pose graph in GTSAM.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
         <li data-area="Estimation"><a href="projects/visual-inertial-slam.html"><span class="eyebrow">Estimation</span><strong>Visual-inertial SLAM</strong><span class="summary">Estimated camera pose and 3D landmarks with a joint EKF and filtered outliers using reprojection error.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
         <li data-area="Control"><a href="projects/trajectory-tracking.html"><span class="eyebrow">Control</span><strong>Tracking under uncertainty</strong><span class="summary">Compared tracking error and obstacle clearance across 60 simulations with three controllers.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
-        <li data-area="Planning"><a href="projects/3d-motion-planning.html"><span class="eyebrow">Planning</span><strong>3D motion planning</strong><span class="summary">Planned routes to all 8 successive goals in 0.53 s total in the E6 simulation.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Planning"><a href="projects/3d-motion-planning.html"><span class="eyebrow">Planning</span><strong>3D motion planning</strong><span class="summary">Averaged 29 ms per replan across seven goal changes in a simulated 3D environment.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
         <li data-area="Control"><a href="projects/mobile-manipulation.html"><span class="eyebrow">Control</span><strong>Mobile manipulation</strong><span class="summary">Coordinated a mobile base and five-axis arm to pick up a cube in simulation.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
         <li id="leadership" data-area="Hardware"><a href="projects/formula-student.html"><span class="eyebrow">Hardware</span><strong>Formula Student team lead</strong><span class="summary">Coordinated vehicle integration across eight departments and led 80+ members to the 2024 electric class win.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
         <li data-area="Hardware"><a href="projects/suspension-design.html"><span class="eyebrow">Hardware</span><strong>Double-wishbone suspension</strong><span class="summary">Led design and fabrication of the TH07 suspension and anti-roll system.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
@@ -118,8 +118,8 @@
     </section>
     <section id="zero-to-one" class="section field" aria-labelledby="customer">
       <p class="eyebrow kicker">Customer work / Taiwan</p>
-      <div><h2 id="customer">RFID inventory for an electronics warehouse</h2>
-      <p>I led customer interviews and tested handheld RFID readers on site. Tags near metal were easy to miss. I proposed a phased rollout using handheld and fixed readers, prepared the quote and modeled potential ROI from labor savings and lower inventory losses.</p></div>
+      <div><h2 id="customer">RFID inventory for an AI server component warehouse</h2>
+      <p>I led customer interviews and tested handheld RFID readers on site. After finding missed reads near metal, I designed a phased rollout of handheld and fixed readers. I prepared the quotes and modeled potential ROI from projected labor savings and lower inventory losses.</p></div>
     </section>
     <section id="contact" class="section contact" aria-labelledby="get-in-touch">
       <img src="images/portfolio/michael-yu.webp" width="136" height="136" alt="Cheng-Han (Michael) Yu" loading="lazy">
