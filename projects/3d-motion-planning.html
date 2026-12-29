@@ -54,6 +54,15 @@
 <li>Return a partial path if the time budget expires.</li>
 </ol></section>
 </div>
+<section class="project-section" id="replanning-results">
+  <h2>Eight goals on a fixed map</h2>
+  <p>In each simulation the start stayed fixed and the next goal arrived after the previous query. I counted a path as complete only if it reached the goal and passed collision checks along every segment. The times below cover all eight queries in each scenario.</p>
+  <div class="project-intro-grid">
+    <section class="project-panel"><h3>E6 · Window</h3><p><strong>8 of 8 complete in 0.533 s</strong> with a 10 s budget. After the first search, each goal needed at most 11 new node expansions. The last goal required none.</p></section>
+    <section class="project-panel"><h3>E7 · Room</h3><p><strong>3 of 8 complete in 0.724 s</strong> with a 1 s budget. Five queries returned collision-checked partial paths when their individual time limits expired.</p></section>
+  </div>
+  <p>Reusing previous searches helped most when the next goal was near an explored region. In the room, some goals required more search time than the per-query budget allowed.</p>
+</section>
 <section class="project-section"><h2>Maze and tower routes</h2>
 <div class="project-gallery">
 <figure class="project-visual planning-architecture"><div class="planning-flow">

@@ -50,7 +50,7 @@
   <img src="../media/startup-robotics/robot-platform.webp" alt="Ontaru’s two arms mounted on a wheeled platform at a care facility" width="800" height="1066">
   <div><h2>What caregivers needed</h2>
   <p>We initially explored direct patient care. I visited more than 30 care facilities in Japan and the U.S. Regulatory concerns and mixed reactions to direct care led us to focus on repetitive chores. Sorting and folding laundry could give caregivers more time with residents.</p>
-  <p>I led hands-on trials at <strong>5+ facilities</strong>. I mapped unfamiliar spaces, resolved hardware and software issues and guided caregivers through the controls. Their feedback changed how far the arms reached and how the robot moved around people.</p>
+  <p>I led hands-on trials at <strong>5+ facilities</strong>. I mapped unfamiliar spaces, resolved hardware and software issues and trained caregivers to operate the robot. Their feedback changed how far the arms reached and how the robot moved around people.</p>
   </div>
 </section>
 <section id="trials" class="project-section">
@@ -95,14 +95,28 @@
       </div>
 </section>
 <section class="project-section" id="integration">
-  <h2>Two integration problems I fixed</h2>
-<div class="project-intro-grid">
-  <section class="project-panel"><h3>Why the robot kept its route</h3><p>The depth camera detected obstacles that the LiDAR missed. The global planner still treated the route as clear. I wrote a Python node to feed those observations into Nav2’s global costmap so the robot could plan a different route.</p></section>
-  <section class="project-panel"><h3>Two arms, two different frames</h3><p>I integrated the motor SDK for 100 Hz dual-arm teleoperation. After a dropped frame, the recorder could pair one arm’s current reading with the other arm’s previous reading. I changed the recorder to clear both readings together and added a regression test.</p></section>
-</div></section><section class="project-section text-block"><h2>Preparing for the next site</h2><p>I automated SLAM tests with pytest so we could verify how the software handled stale sensor readings without connecting a robot. We still needed drive tests to measure drift. I wrote a Jetson setup guide and a pre-demo checklist so the team could repeat the setup at each facility.</p></section>
+  <h2>What I found during field tests</h2>
+  <div class="project-intro-grid">
+    <section class="project-panel"><h3>A route through an obstacle</h3>
+      <p>The depth camera saw an obstacle that LiDAR missed, but the planner still treated the route as clear. I wrote a Python node that converted the depth readings into a point cloud for Nav2’s global costmap. The robot could then plan a route around the obstacle.</p>
+    </section>
+    <section class="project-panel"><h3>A robot that appeared to turn at rest</h3>
+      <p>I compared wheel odometry, the IMU and LiDAR odometry while the robot stood still. LiDAR odometry kept reporting a turn. I removed its yaw-rate input from the extended Kalman filter (EKF) and kept wheel and gyro measurements for heading estimation.</p>
+    </section>
+  </div>
+  <div class="project-intro-grid">
+    <section class="project-panel"><h3>Keeping the position estimate current</h3>
+      <p>Under navigation load, the EKF missed its 50 Hz deadline. I lowered the update rate to 30 Hz and adjusted the wheel yaw-rate variance to account for steering backlash. I also checked joint timestamps before updating the camera transform in TF2.</p>
+    </section>
+    <section class="project-panel"><h3>Recording two arms together</h3>
+      <p>Each arm ran its own 100 Hz control loop. I calibrated both grippers and integrated the motor SDK to record demonstrations. When the recorder skipped a frame, it could pair a fresh sample with an old one. I changed it to clear both samples together and added a regression test.</p>
+    </section>
+  </div>
+</section>
+<section class="project-section text-block"><h2>Preparing for the next site</h2><p>I used pytest to check how the system handled stale sensor readings without connecting the robot. Drive tests still mattered for measuring drift. I wrote a Jetson setup guide and a pre-demo checklist so the team could repeat the setup at each facility.</p></section>
   <nav class="project-footer" aria-label="Project navigation">
     <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
-    <a href="torque-vectoring.html">Next · Torque vectoring for a four-motor racecar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+    <a href="torque-vectoring.html">Next · Torque vectoring for a 4WD electric racecar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
   </nav>
 </main>
   <footer class="site-foot shell"><small>© 2026 Cheng-Han Yu</small><a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a></footer>
