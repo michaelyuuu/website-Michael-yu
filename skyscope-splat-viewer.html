@@ -17,7 +17,11 @@
     a:hover {color:white;text-decoration:underline}
     .stage-box {position:relative;border-radius:12px;overflow:hidden;background:#202d33}
     #stage {width:100%;height:clamp(275px,55vw,520px);overflow:hidden}
-    #stage canvas {display:block}
+    #stage canvas {display:block;touch-action:none;cursor:grab}
+    #stage canvas:active {cursor:grabbing}
+    #stage canvas:focus-visible {outline:2px solid #b9f5de;outline-offset:-4px}
+    .mode-label {color:#d1e2dd;font-size:.9rem;margin-top:6px}
+    #mode {text-decoration:underline;text-underline-offset:4px}
     #loading {position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;text-align:center;padding:20px;background:#202d33}
     #loading p,.toolbar p {color:#d1e2dd;font-size:.94rem}
     #loading img {border-radius:8px;max-height:26vh;max-width:min(100%,490px)}
@@ -27,11 +31,11 @@
   <script type="importmap">
     {"imports":{"three":"./scripts/vendor/three.module.js","@mkkellogg/gaussian-splats-3d":"./scripts/vendor/gaussian-splats-3d.module.min.js"}}
   </script>
-  <script src="scripts/skyscope-scene.js?v=9" type="module"></script>
+  <script src="scripts/skyscope-preview.js?v=10" type="module"></script>
 </head>
 <body>
   <main>
-    <header><h1>SkyScope 3D inspection</h1><a href="projects/drone-imaging.html#model">Back to the project ↗</a></header>
+    <header><div><h1>SkyScope 3D inspection</h1><p class="mode-label">Point cloud · Sampled from the original Gaussian splats</p></div><a href="projects/drone-imaging.html#model">Back to the project ↗</a></header>
     <div class="stage-box">
       <div id="stage" aria-label="Interactive 3D building reconstruction"></div>
       <div id="loading">
@@ -43,6 +47,7 @@
     <div class="toolbar">
       <p>Drag to rotate. Scroll or pinch to zoom.</p>
       <button id="reset" type="button" class="button" hidden>Reset view</button>
+      <a id="mode" href="?detail=full&amp;v=10">Full detail · WebGL 2</a>
       <a href="projects/drone-imaging.html#demo">Watch the recorded demo ↗</a>
     </div>
   </main>
