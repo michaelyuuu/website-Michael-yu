@@ -27,6 +27,7 @@ a:focus-visible,button:focus-visible,video:focus-visible {outline:3px solid #c05
 .icon {height:1.18em;width:1.18em;flex:none;vertical-align:middle}
 .site-head {position:sticky;top:0;z-index:10;background:rgba(251,251,248,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
 .bar,.brand,#menu,.actions,.actions a,.button,.section-top,.section-top>a,.inline,.site-foot,.site-foot a,.email,.reel figcaption,.clip-label,.arrows,.contact {display:flex;align-items:center}
+.menu-toggle {display:none}
 .bar {min-height:80px;gap:clamp(24px,3.2vw,54px)}
 .brand {gap:12px;color:var(--ink);font-size:1.12rem;letter-spacing:-.045em;margin-right:auto}
 .brand img {border-radius:50%;width:42px;height:42px}

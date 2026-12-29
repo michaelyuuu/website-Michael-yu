@@ -2,6 +2,7 @@
   const one = selector => document.querySelector(selector);
   const menu = one("#menu");
   const toggle = one(".menu-toggle");
+  if (!menu || !toggle) return;
   const setMenu = open => {
     menu.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));

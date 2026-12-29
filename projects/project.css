@@ -35,7 +35,7 @@
 .project-gallery figure:last-child:nth-child(3) img {max-height:460px}
 .project-footer {display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:36px 0}
 .project-footer a {min-height:42px}
-.project-footer a:hover,.project-back:hover,.model-tools a:hover {text-decoration:underline;text-underline-offset:4px}
+.project-footer a:hover,.project-back:hover {text-decoration:underline;text-underline-offset:4px}
 .prototype {display:grid;grid-template-columns:1fr 1.6fr;gap:6%;align-items:center}
 .prototype img {width:100%;border-radius:12px}
 .startup-clip strong,.startup-clip span {display:block}
@@ -48,9 +48,6 @@
 .model-box {display:grid;place-items:center;background:#112223;position:relative;overflow:hidden;border-radius:12px}
 .model-box img {width:100%;opacity:.65}
 .model-box a {background:white;color:var(--ink);position:absolute;padding:14px 20px}
-.model-box iframe {width:100%;height:clamp(365px,62vh,640px);border:none}
-.model-tools {display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding-top:14px;font-size:.9rem;color:var(--copy)}
-.model-tools span {margin-right:auto}
 .care-role-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .care-role-grid h3 {font-size:1.2rem;margin-bottom:10px}
 .planning-flow{padding:30px;background:#f5f9fb;color:#173443}

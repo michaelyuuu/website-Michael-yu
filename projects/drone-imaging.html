@@ -17,9 +17,9 @@
   <link rel="icon" href="../images/favicon/favicon.ico">
   <link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
   <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="../stylesheet.css?v=261229b">
-  <link rel="stylesheet" href="project.css?v=261229b">
-  <script src="../scripts/main.js?v=261229b" defer></script>
+  <link rel="stylesheet" href="../stylesheet.css?v=261229c">
+  <link rel="stylesheet" href="project.css?v=261229c">
+  <script src="../scripts/main.js?v=261229c" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -83,18 +83,12 @@
 </section>
 <section id="model" class="project-section">
   <h2>Interactive reconstruction</h2>
-  <p>Explore a thermal-color Gaussian splat from a project capture. Drag to rotate and scroll or pinch to zoom.</p>
+  <p>Explore a thermal-color Gaussian splat from a project capture. The 3D viewer opens in a separate tab and requires WebGL 2. On slower devices, the video above shows the inspection workflow.</p>
   <div class="model-box">
     <img src="../media/skyscope/thermal-viewer-poster.jpg" alt="Preview of the thermal inspection tool" loading="lazy">
-    <a id="load-scene" class="button" href="../skyscope-splat-viewer.html?v=8">Load 3D scene · 13 MB</a>
-    <iframe hidden id="skyscope-model" title="Interactive thermal reconstruction of a building" allow="fullscreen"></iframe>
-  </div>
-  <div class="model-tools"><span id="skyscope-model-status" role="status">The 3D scene requires WebGL.</span>
-    <button id="skyscope-reset" type="button" class="project-action" hidden>Reset view</button>
-    <a href="../skyscope-splat-viewer.html?v=8" target="_blank" rel="noopener">Full screen ↗</a>
+    <a class="button" href="../skyscope-splat-viewer.html?v=9" target="_blank" rel="noopener">Open 3D viewer · 13 MB ↗</a>
   </div>
 </section>
-<script src="../scripts/skyscope-viewer.js?v=261229b" defer></script>
   <nav class="project-footer" aria-label="Project navigation">
     <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
     <a href="dvrk-tool-integration.html">Next · A da Vinci gripper for a Unitree humanoid <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
