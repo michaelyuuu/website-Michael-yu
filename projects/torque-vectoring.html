@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Torque vectoring for a four-motor racecar | Cheng-Han Yu</title>
-  <meta name="description" content="I designed the control strategy, implemented it in C++ on an STM32 and tuned it using telemetry from the car on track.">
+  <title>Torque vectoring for a 4WD electric racecar | Cheng-Han Yu</title>
+  <meta name="description" content="I wrote the C++ controller that distributes torque across four independent motors. Tuning the controller and suspension helped us cut skidpad time by 10%.">
   <meta name="author" content="Cheng-Han Yu">
   <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/torque-vectoring.html">
-  <meta property="og:title" content="Torque vectoring for a four-motor racecar | Cheng-Han Yu">
-  <meta property="og:description" content="I designed the control strategy, implemented it in C++ on an STM32 and tuned it using telemetry from the car on track.">
+  <meta property="og:title" content="Torque vectoring for a 4WD electric racecar | Cheng-Han Yu">
+  <meta property="og:description" content="I wrote the C++ controller that distributes torque across four independent motors. Tuning the controller and suspension helped us cut skidpad time by 10%.">
   <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/torque-vectoring.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/images/portfolio/racecar.webp">
@@ -41,18 +41,18 @@
   <a class="project-back" href="../index.html#racecar"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to portfolio</a>
   <header class="project-hero">
   <p class="section-eyebrow">NTHU Racing · Embedded control</p>
-  <h1>Torque vectoring for a four-motor racecar</h1>
-  <p class="project-lede">I designed the control strategy, implemented it in C++ on an STM32 and tuned it using telemetry from the car on track.</p>
-  <p class="project-meta">NTHU Racing TH07 · 2023–2024 · Vehicle dynamics · Extended Kalman filter</p>
+  <h1>Torque vectoring for a 4WD electric racecar</h1>
+  <p class="project-lede">I wrote the C++ controller that distributes torque across four independent motors. Tuning the controller and suspension helped us cut skidpad time by 10%.</p>
+  <p class="project-meta">NTHU Racing TH07 · 2023–2024 · STM32 · Embedded C++ · MATLAB/Simulink</p>
   <div class="project-actions">
 <a class="project-action project-action--primary" href="https://docs.google.com/presentation/d/1FDpIX1hrNSW8HRKd1LtPyuaRcw24rLZp/edit" target="_blank" rel="noopener noreferrer">View project slides <span aria-hidden="true">↗</span></a><a class="project-action" href="https://www.youtube.com/watch?v=kVm8g41a7TE" target="_blank" rel="noopener noreferrer">Watch team video <span aria-hidden="true">↗</span></a>
 </div>
 </header>
 <div class="project-gallery">
-<figure class="project-visual"><img src="../images/portfolio/racecar.webp" alt="CAD rendering of the NTHU Racing electric racecar" decoding="async"><figcaption>The four-motor vehicle platform in CAD.</figcaption></figure><figure class="project-visual"><img src="../images/tv1.webp" alt="Onboard video of a racecar on the test course" decoding="async"><figcaption>Onboard view during a track test.</figcaption></figure></div><div class="project-intro-grid">
-  <section class="project-panel"><h2>Estimating the state of the car</h2><p>I used an extended Kalman filter to estimate vehicle state. Steering angle, wheel speed and yaw rate helped me compare the car’s motion with the reference yaw response from the vehicle model.</p></section>
-  <section class="project-panel"><h2>Allocating wheel torque</h2><p>The controller uses the difference between the reference and measured yaw response to determine a corrective yaw moment. It distributes the requested torque across four independently driven wheels.</p></section>
-</div><section class="project-section text-block"><h2>From simulation to the track</h2><p>I tested the control logic in simulation before running it on the car. At the track, I used telemetry to tune the response with driver-selectable maps and safety interlocks. I also led the <a href="formula-student.html">NTHU Racing team</a> that won the 2024 electric class at Formula Student Taiwan.</p></section>
+<figure class="project-visual"><img src="../images/portfolio/racecar.webp" alt="CAD rendering of the NTHU Racing electric racecar" decoding="async"><figcaption>TH07, our four-wheel-drive electric racecar.</figcaption></figure><figure class="project-visual"><img src="../images/tv1.webp" alt="Onboard video of a racecar on the test course" decoding="async"><figcaption>Onboard view during a track test.</figcaption></figure></div><div class="project-intro-grid">
+  <section class="project-panel"><h2>Estimating tire slip</h2><p>Wheel speed alone can be misleading when a tire slips. I integrated a ground-speed sensor and combined its readings with IMU data and steering angle to estimate tire slip angles. I used an extended Kalman filter to estimate vehicle state.</p></section>
+  <section class="project-panel"><h2>Tuning how the car turns</h2><p>My model used steering angle and vehicle speed to calculate a target yaw rate. I added a tunable stability factor so we could adjust how readily the car turned for each driver. A PID controller used the difference between target and measured yaw rates to set the torque difference between the left and right wheels.</p></section>
+</div><section class="project-section text-block"><h2>Testing on the skidpad</h2><p>I tested the controller in simulation before running it on the car. Drivers reported that the car pushed wide in corners. I used track telemetry and their feedback to refine the torque distribution and <a href="suspension-design.html">suspension setup</a>.</p><p>Drivers reported less understeer after the adjustments, and our <strong>skidpad time dropped by 10%</strong>.</p><p>I led the <a href="formula-student.html">NTHU Racing team</a> that won the 2024 electric class at Formula Student Taiwan.</p></section>
   <nav class="project-footer" aria-label="Project navigation">
     <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
     <a href="drone-imaging.html">Next · Finding façade defects from a single drone flight <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
