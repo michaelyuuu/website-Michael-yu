@@ -1,131 +1,132 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cheng-Han Yu is a robotics builder at UC San Diego, working across embodied AI, robotic manipulation, autonomous systems, controls, and physical system integration.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheng-Han (Michael) Yu | Robotics Engineer</title>
+  <meta name="description" content="Robotics engineer and Ontaru co-founder. Watch my robot field trials, explore thermal drone inspection and see the embedded controller I tested on an electric racecar.">
+  <meta name="author" content="Cheng-Han Yu">
   <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/">
-  <meta name="author" content="Cheng Han Yu">
-  <meta name="keywords" content="Cheng Han Yu, robotics, controls, SLAM, LiDAR, vehicle dynamics, dVRK, surgical robotics, UCSD, mechanical engineering, autonomous systems">
-
-  <!-- Open Graph / Social Media Meta Tags -->
-  <meta property="og:title" content="Cheng-Han Yu | Robotics & Embodied AI Builder">
-  <meta property="og:description" content="Building intelligent physical systems across robotics, embodied AI, manipulation, and autonomous systems.">
-  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cheng-Han (Michael) Yu | Robotics Engineer">
+  <meta property="og:description" content="Robotics engineer and Ontaru co-founder. Watch my robot field trials, explore thermal drone inspection and see the embedded controller I tested on an electric racecar.">
   <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/media/startup-robotics/laundry-room-trial-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/images/ChengHanYu.jpg">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <title>Cheng-Han Yu | Robotics &amp; Embodied AI Builder</title>
-  <link rel="stylesheet" href="stylesheet.css?v=20261111-portrait-align">
+  <meta name="theme-color" content="#fbfbf8">
+  <link rel="icon" href="images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="stylesheet.css?v=261229b">
+  
+  <script src="scripts/main.js?v=261229b" defer></script>
 </head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell bar">
+      <a class="brand" href="#top" aria-label="Michael Yu, home"><img src="images/portfolio/michael-yu.webp" width="42" height="42" alt="">Michael Yu <span lang="zh-Hant">余承翰</span></a>
+      <nav id="menu" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button resume" href="data/Cheng%20Han%20Yu_Resume_robotics.pdf" aria-label="Résumé (PDF)">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button hidden class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
 
-<body>
-  <nav class="side-nav" aria-label="Primary navigation">
-    <ul>
-      <li><a href="#about" class="nav-link active">About</a></li>
-      <li><a href="#humanoid" class="nav-link">Humanoid Robot</a></li>
-      <li><a href="#skyscope" class="nav-link">Drone Imaging</a></li>
-      <li><a href="#built" class="nav-link">Built</a></li>
-      <li><a href="#zero-to-one" class="nav-link">Process</a></li>
-      <li><a href="#leadership" class="nav-link">Leadership</a></li>
-      <li><a href="#research" class="nav-link">Research</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-  </nav>
-
-  <div class="container">
-
-    <header class="header" id="about">
-      <div class="header-content">
-        <p class="hero-kicker">ROBOTICS · EMBODIED AI · AUTONOMOUS SYSTEMS</p>
-        <h1 class="name">Cheng-Han Yu</h1>
-        <p class="hero-headline">Robotics, from idea to implementation.</p>
-        <p class="hero-intro">I’m a robotics builder who loves turning ambitious ideas into working machines. My background spans robotics, AI, mechanical engineering, and autonomous systems. I enjoy tackling difficult problems, learning whatever is necessary, and moving quickly from an idea to something that works in the real world.</p>
-        <p class="hero-support">I’ve led an 80+ member Formula Student racing team, developed autonomous robotic systems, and worked across hardware, software, and early-stage product development. I’m pursuing my M.S. at UC San Diego, with a particular interest in Embodied AI and intelligent machines that solve real-world problems.</p>
-        <p class="hero-support">I like working with ambitious people who care more about building than talking about building.</p>
-        <div class="links">
-          <a href="#built">Things I’ve Built</a>
-          <a href="https://github.com/michaelyuuu" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/cheng-han-yu0968/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="data/Cheng Han Yu_Resume_robotics.pdf">Resume</a>
-          <a href="mailto:chy084@ucsd.edu">Contact</a>
+  <main id="main" class="shell">
+    <section class="hero" id="about" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow kicker">Robotics engineer</p>
+        <h1 id="name">Cheng-Han Yu<span>.</span></h1>
+        <p class="lead">I co-founded Ontaru, where I integrated an <strong>18-DOF wheeled humanoid</strong> in 20 days and led trials at <strong>5+ care facilities</strong> in Japan and the U.S.</p>
+        <p class="degree">M.S. candidate in Mechanical and Aerospace Engineering<br>UC San Diego · Expected March 2027</p>
+        <div class="actions"><a class="button primary" href="#work">View work <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a href="https://github.com/michaelyuuu">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/cheng-han-yu0968/">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      </div>
+      <figure class="reel" aria-label="Ontaru robot field trials">
+        <div class="screen">
+          <video id="trial" controls playsinline preload="none" poster="media/startup-robotics/laundry-room-trial-poster.webp" src="media/startup-robotics/laundry-room-trial.mp4" aria-label="Robot operating beside laundry machines"><a href="media/startup-robotics/laundry-room-trial.mp4">Open trial video</a></video>
+          <button hidden class="play" aria-label="Play laundry room trial" type="button">
+            <span class="video-tag">Ontaru &nbsp; / &nbsp; Field trials</span>
+            <span class="play-symbol"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6a1.4 1.4 0 0 1 2.1-1.2l12 7.4a1.4 1.4 0 0 1 0 2.4l-12 7.4A1.4 1.4 0 0 1 7 19.4Z"/></svg></span>
+            <span class="time">0:12</span>
+          </button>
         </div>
-        <p class="availability">M.S. Mechanical &amp; Aerospace Engineering · UC San Diego</p>
-      </div>
-      <div class="header-image">
-        <img decoding="async" alt="Portrait of Cheng-Han Yu" src="images/ChengHanYu.jpg">
-      </div>
-    </header>
-
-<div class="featured-work" aria-label="Recent work">
-<section id="humanoid" class="work-mini" aria-labelledby="humanoid-title"><a class="work-mini-link" href="projects/humanoid-robotics.html" aria-label="Explore Dual-arm robot in real spaces"><div class="work-mini-media "><img src="media/startup-robotics/robot-platform.webp" alt="Dual-arm mobile robot in a care facility corridor" loading="lazy" decoding="async"></div><div class="work-mini-copy"><p class="section-eyebrow">HUMANOID ROBOTICS · FIELD TESTS</p><h2 id="humanoid-title">Dual-arm robot in real spaces</h2><p>Mechanical integration, navigation, arm control, and real-world trials from corridors to a laundry room.</p><span class="work-mini-cta">Explore project <span aria-hidden="true">→</span></span></div></a></section>
-<section id="skyscope" class="work-mini" aria-labelledby="skyscope-title"><a class="work-mini-link" href="projects/drone-imaging.html" aria-label="Explore Aerial data you can explore"><div class="work-mini-media "><img src="media/skyscope/aerial-orthomosaic.jpg" alt="Aerial orthomosaic of a building" loading="lazy" decoding="async"></div><div class="work-mini-copy"><p class="section-eyebrow">DRONE IMAGING · 3D INSPECTION</p><h2 id="skyscope-title">Aerial data you can explore</h2><p>Explore the 3D reconstruction and see a working RGB and thermal orthomosaic tool for reviewing and marking inspection observations.</p><span class="work-mini-cta">Explore project <span aria-hidden="true">→</span></span></div></a></section>
-</div>
-
-<section id="built"><span id="projects" class="section-anchor" aria-hidden="true"></span><div class="section-heading"><p class="section-eyebrow">SELECTED BUILDS</p><h2>Things I’ve Built</h2><p>Robots, autonomous systems, control, and mechanical engineering. Open a project to see the work behind it.</p></div><div class="recent-projects-heading"><h3 class="project-group-title">Autonomous Systems &amp; Robot Learning</h3><p>Mobile manipulation, estimation, planning, and control.</p></div><div class="repo-grid"><a class="repo-card project-card" href="projects/mobile-manipulation.html" aria-label="Explore Mobile Manipulation Simulator project"><span class="repo-card-media"><img src="images/projects/mae204-successful-grasp.gif" alt="Animated MAE 204 simulation showing the robot arm grasping a cube" loading="lazy" decoding="async"></span><span class="repo-card-content"><span class="repo-card-meta">MAE 204 · Mobile manipulation</span><span class="repo-card-title">Mobile Manipulation Simulator</span><span class="repo-card-description">A four-wheel mobile base and 5-DOF arm carry out a simulated pick-and-place task. See the successful grasp, controller, and tracking results.</span><span class="repo-link">Explore project <span aria-hidden="true">→</span></span></span></a>
-<a class="repo-card project-card" href="projects/visual-inertial-slam.html" aria-label="Explore Visual-Inertial SLAM with a Joint EKF project"><span class="repo-card-media"><img src="images/projects/visual-inertial-slam.png" alt="Visual-Inertial SLAM with a Joint EKF" loading="lazy" decoding="async"></span><span class="repo-card-content"><span class="repo-card-meta">ECE 276A · State estimation</span><span class="repo-card-title">Visual-Inertial SLAM with a Joint EKF</span><span class="repo-card-description">Fuse IMU prediction and stereo observations to estimate a sensor trajectory and 3D landmarks.</span><span class="repo-link">Explore project <span aria-hidden="true">→</span></span></span></a>
-<a class="repo-card project-card" href="projects/3d-motion-planning.html" aria-label="Explore 3D Motion Planning &amp; Replanning project"><span class="repo-card-media"><img src="images/projects/planning-e2-route.gif" alt="Animated E2 maze path planning replay" loading="lazy" decoding="async"></span><span class="repo-card-content"><span class="repo-card-meta">ECE 276B · Path planning</span><span class="repo-card-title">3D Motion Planning &amp; Replanning</span><span class="repo-card-description">Plan through 3D obstacles, shorten the path, and reuse search work when the goal changes.</span><span class="repo-link">Explore project <span aria-hidden="true">→</span></span></span></a>
-<a class="repo-card project-card" href="projects/trajectory-tracking.html" aria-label="Explore Robot Trajectory Tracking under Uncertainty project"><span class="repo-card-media"><img src="images/projects/tracking-rollout-cover.gif" alt="Animated simulation of figure-eight robot trajectory tracking" loading="lazy" decoding="async"></span><span class="repo-card-content"><span class="repo-card-meta">ECE 276B · Control</span><span class="repo-card-title">Robot Trajectory Tracking under Uncertainty</span><span class="repo-card-description">Compare certainty-equivalent control with learned policies on a noisy differential-drive robot.</span><span class="repo-link">Explore project <span aria-hidden="true">→</span></span></span></a>
-<a class="repo-card project-card" href="projects/door-key-planning.html" aria-label="Explore Door-Key Planning with Dynamic Programming project"><span class="repo-card-media"><img src="images/projects/door-key-planning.gif" alt="Door-Key Planning with Dynamic Programming" loading="lazy" decoding="async"></span><span class="repo-card-content"><span class="repo-card-meta">ECE 276B · Decision making</span><span class="repo-card-title">Door-Key Planning with Dynamic Programming</span><span class="repo-card-description">Solve fixed and variable door-key grids with state-aware policies and animated runs.</span><span class="repo-link">Explore project <span aria-hidden="true">→</span></span></span></a></div>
-<h3 class="project-group-title">Autonomous Systems</h3>
-<a class="card project-card" id="slam-project" href="projects/lidar-slam.html" aria-label="Explore LiDAR-Based SLAM &amp; Mapping project"><span class="card-media"><img src="images/slam_demo_full.gif" alt="LiDAR-Based SLAM &amp; Mapping" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">LiDAR-Based SLAM &amp; Mapping</span><span class="card-subtitle">UC San Diego · 2026</span><span class="card-desc">Build a 2D occupancy map and recover robot motion from LiDAR scans and odometry.</span><span class="project-card-cta">Explore project →</span></span></a>
-<a class="card project-card"  href="projects/imu-panorama.html" aria-label="Explore IMU Orientation Tracking &amp; Panorama Reconstruction project"><span class="card-media"><img src="images/estimated paronama 11.png" alt="IMU Orientation Tracking &amp; Panorama Reconstruction" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">IMU Orientation Tracking &amp; Panorama Reconstruction</span><span class="card-subtitle">UC San Diego · 2026</span><span class="card-desc">Estimate orientation from inertial measurements, then use the trajectory to reconstruct a panorama.</span><span class="project-card-cta">Explore project →</span></span></a>
-<h3 class="project-group-title">Motorsport Engineering</h3>
-<a class="card project-card"  href="projects/torque-vectoring.html" aria-label="Explore 4WD EV Racecar Torque-Vectoring Control project"><span class="card-media"><img src="images/tv1.webp" alt="4WD EV Racecar Torque-Vectoring Control" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">4WD EV Racecar Torque-Vectoring Control</span><span class="card-subtitle">NTHURacing TH07 · 2024</span><span class="card-desc">Use yaw rate, steering, and wheel speed to distribute wheel torque on an electric racecar.</span><span class="project-card-cta">Explore project →</span></span></a>
-<a class="card project-card"  href="projects/suspension-design.html" aria-label="Explore Double Wishbone Suspension Design project"><span class="card-media"><img src="images/Suspension 1.jpg" alt="Double Wishbone Suspension Design" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Double Wishbone Suspension Design</span><span class="card-subtitle">NTHURacing TH07 · 2023</span><span class="card-desc">Design, fabricate, and evaluate a double-wishbone suspension and anti-roll bar.</span><span class="project-card-cta">Explore project →</span></span></a>
-<h3 class="project-group-title">Additional Work</h3>
-<a class="card project-card" id="hanoi-project" href="projects/tower-of-hanoi.html" aria-label="Explore Autonomous Tower of Hanoi with a 4-DOF Robotic Arm project"><span class="card-media"><img src="images/robotics1.webp" alt="Autonomous Tower of Hanoi with a 4-DOF Robotic Arm" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Autonomous Tower of Hanoi with a 4-DOF Robotic Arm</span><span class="card-subtitle">National Tsing Hua University · 2024 · First Place Award</span><span class="card-desc">Plan the optimal disk sequence and execute it with inverse kinematics and jerk-limited arm motion.</span><span class="project-card-cta">Explore project →</span></span></a>
-</section>
-
-    <section id="zero-to-one" class="zero-section">
-      <div class="section-heading"><p class="section-eyebrow">HOW I BUILD</p><h2>From problem to working system.</h2><p>I like owning the full loop: make the problem concrete, build the system, then learn from what happens.</p></div>
-      <div class="zero-grid">
-        <article><span>01</span><h3>Make it concrete</h3><p>Turn a task into a measurable robotics problem, from mobile manipulation to state estimation.</p></article>
-        <article><span>02</span><h3>Build the whole loop</h3><p>Connect perception, planning, control, and the physical system instead of treating them as isolated parts.</p></article>
-        <article><span>03</span><h3>Learn from what breaks</h3><p>Use simulation, repeated trials, and clear evidence to understand trade-offs and improve the next version.</p></article>
+        <figcaption>
+          <span class="clip-label" aria-live="polite"><span class="count" hidden>01 / 05</span><strong>Laundry room trial</strong></span>
+          <div class="arrows" hidden><button type="button" aria-label="Previous clip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="Next clip"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button></div>
+          <a class="no-js" href="projects/humanoid-robotics.html#trials">All five videos</a>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="section" id="work" aria-labelledby="featured">
+      <div class="section-top"><h2 id="featured">Selected work</h2><a href="#projects">More projects <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+      <div class="feature-grid">
+        <a id="humanoid" class="feature" href="projects/humanoid-robotics.html" aria-labelledby="title-humanoid">
+          <div class="photo"><img src="media/startup-robotics/human-interaction-trial-poster.webp" alt="A person facing the dual-arm robot during an interaction trial" decoding="async" loading="lazy"></div>
+          <p class="eyebrow">Ontaru / Robotics</p>
+          <h3 id="title-humanoid">A dual-arm humanoid <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>I connected depth data to the Nav2 planner so the robot could reroute around obstacles its LiDAR missed.</p>
+          <span class="tools">ROS 2 · Python · Jetson</span>
+        </a>
+        <a id="racecar" class="feature" href="projects/torque-vectoring.html" aria-labelledby="title-racecar">
+          <div class="photo"><img src="images/portfolio/racecar.webp" alt="CAD model of the NTHU Racing electric racecar" decoding="async" loading="lazy"></div>
+          <p class="eyebrow">NTHU Racing / Controls</p>
+          <h3 id="title-racecar">EV torque vectoring <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>I designed a controller for four independent motors, implemented it in C++ and tuned it using track telemetry.</p>
+          <span class="tools">STM32 · Embedded C++ · EKF</span>
+        </a>
+        <a id="skyscope" class="feature" href="projects/drone-imaging.html" aria-labelledby="title-skyscope">
+          <div class="photo"><img src="media/skyscope/thermal-viewer-poster.jpg" alt="A reconstructed building in the thermal inspection viewer" decoding="async" loading="lazy"></div>
+          <p class="eyebrow">SkyScope / Computer vision</p>
+          <h3 id="title-skyscope">Thermal drone inspection <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+          <p>I paired thermal and RGB images from a single flight so inspectors could locate and mark suspected defects in 3D.</p>
+          <span class="tools">COLMAP · 3D Gaussian Splatting</span>
+        </a>
       </div>
     </section>
-
-<section id="leadership"><div class="section-heading"><p class="section-eyebrow">TEAM, EXECUTION &amp; PARTNERSHIPS</p><h2>Leadership &amp; Entrepreneurship</h2><p>Building the team and partnerships behind ambitious engineering work.</p></div>
-<a class="card project-card"  href="projects/formula-student.html" aria-label="Explore Team Leader · Formula Student project"><span class="card-media"><img src="images/nthuracing.jpg" alt="Team Leader · Formula Student" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Team Leader · Formula Student</span><span class="card-subtitle">NTHURacing TH08 · Sep 2023 – Aug 2024</span><span class="card-desc">Led an 80+ member team across eight engineering departments to develop an autonomous 4WD electric racecar.</span><span class="project-card-cta">Explore project →</span></span></a>
-<a class="card project-card"  href="projects/suspension-design.html" aria-label="Explore Leader of Suspension / Suspension Engineer project"><span class="card-media"><img src="images/Suspension 1.jpg" alt="Leader of Suspension / Suspension Engineer" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Leader of Suspension / Suspension Engineer</span><span class="card-subtitle">NTHURacing TH05–TH07 · Sep 2020 – Aug 2023</span><span class="card-desc">Led suspension development and validated the system through FEA, kinematics, and tire-model analysis.</span><span class="project-card-cta">Explore project →</span></span></a>
-</section>
-
-    <section id="research"><div class="section-heading"><p class="section-eyebrow">RESEARCH &amp; ENGINEERING</p><h2>Research &amp; Engineering</h2><p>Research spanning robot integration and micro-scale mechanical systems.</p></div>
-<a class="card project-card"  href="projects/dvrk-tool-integration.html" aria-label="Explore ARCLab dVRK research project"><span class="card-media"><img src="https://robostore.com/cdn/shop/files/g1-gantry-for-humanoid-development-4827854.jpg?v=1763664222&amp;width=1200" alt="Representative Unitree G1 robot hanging on a support gantry" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Advanced Robotics and Controls Lab (ARCLab)</span><span class="card-subtitle">Michael Yip’s lab · UC San Diego · dVRK tool integration</span><span class="card-desc">Research on the mechanical and control interface between a Unitree humanoid arm and a surgical instrument. Representative platform photo: RoboStore.</span><span class="project-card-cta">Explore project →</span></span></a>
-<p class="research-lab-link">Research group: <a href="https://ucsdarclab.com/" target="_blank" rel="noopener noreferrer">Visit Michael Yip’s ARCLab ↗</a></p>
-<a class="card project-card"  href="projects/cmos-mems.html" aria-label="Explore Nonlinearity Modification of CMOS-MEMS Resonators project"><span class="card-media"><img src="images/nonlinear2.png" alt="Nonlinearity Modification of CMOS-MEMS Resonators" loading="lazy" decoding="async"></span><span class="card-content"><span class="card-title">Nonlinearity Modification of CMOS-MEMS Resonators</span><span class="card-subtitle">Conference publication · 2024</span><span class="card-desc">Design and fabricate resonators that control geometric and capacitive nonlinearities.</span><span class="project-card-cta">Explore project →</span></span></a>
-</section>
-
-<section id="contact" class="contact-section">
-      <p class="section-eyebrow">CONTACT</p>
-      <h2>Have a hard problem worth building for?</h2>
-      <p>I’m glad to connect with builders, engineers, founders, and researchers working on intelligent physical systems.</p>
-      <div class="links"><a href="mailto:chy084@ucsd.edu">Email me</a><a href="https://www.linkedin.com/in/cheng-han-yu0968/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/michaelyuuu" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+    <section id="research" class="section research" aria-labelledby="study">
+      <div>
+        <p class="eyebrow kicker">Research / UC San Diego</p>
+        <h2 id="study">A surgical gripper for a Unitree humanoid</h2>
+        <p>In <strong>Prof. Michael Yip’s lab</strong>, I prototyped a servo-driven interface for a da Vinci Research Kit gripper. A single servo could move several joints, so I compared the motion I commanded with what the gripper actually did and calibrated the mapping.</p>
+        <a class="inline" href="projects/dvrk-tool-integration.html">Explore the interface <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <figure><img src="images/portfolio/gripper-interface.svg" width="1040" height="430" alt="Servo commands move the gripper through cables. Observed jaw motion informs calibration." loading="lazy"><figcaption>Conceptual diagram of the calibration process</figcaption></figure>
     </section>
-
-    <footer class="footer">
-      <p>Inspired by Jon Barron's website template, modernized with Flexbox and CSS3.</p>
-    </footer>
-
-  </div>
-
-
-
-  <script src="scripts/skyscope-viewer.js?v=20261111-skyscope-4" defer></script>
-
-  <script src="scripts/main.js?v=20261111-field-story" defer></script>
+    <section class="section" id="projects" aria-labelledby="index-label">
+      <span class="anchor" id="built"></span>
+      <div class="section-top project-top"><h2 id="index-label">Project index</h2><div class="filters" role="group" aria-label="Filter project index" hidden><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="Estimation">Estimation</button><button type="button" aria-pressed="false" data-filter="Control">Control</button><button type="button" aria-pressed="false" data-filter="Planning">Planning</button><button type="button" aria-pressed="false" data-filter="Hardware">Hardware</button><button type="button" aria-pressed="false" data-filter="Applications">Applications</button></div></div>
+      <span class="sr" role="status" id="result-count"></span>
+      <ul class="index">
+        <li id="slam-project" data-area="Estimation"><a href="projects/lidar-slam.html"><span class="eyebrow">Estimation</span><strong>LiDAR SLAM and loop closure</strong><span class="summary">Verified scan matches with ICP and optimized the pose graph in GTSAM.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Estimation"><a href="projects/visual-inertial-slam.html"><span class="eyebrow">Estimation</span><strong>Visual-inertial SLAM</strong><span class="summary">Implemented a joint EKF in Python to estimate camera pose and 3D landmarks.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Control"><a href="projects/trajectory-tracking.html"><span class="eyebrow">Control</span><strong>Tracking under uncertainty</strong><span class="summary">Compared tracking error and obstacle clearance across 20 matched trials per controller.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Planning"><a href="projects/3d-motion-planning.html"><span class="eyebrow">Planning</span><strong>3D motion planning</strong><span class="summary">Reused previous search results to update routes when the goal changed.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Control"><a href="projects/mobile-manipulation.html"><span class="eyebrow">Control</span><strong>Mobile manipulation</strong><span class="summary">Coordinated a mobile base and five-axis arm to pick up a cube in simulation.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li id="leadership" data-area="Hardware"><a href="projects/formula-student.html"><span class="eyebrow">Hardware</span><strong>Formula Student team lead</strong><span class="summary">Led 80+ members across eight departments to win the 2024 electric class in Taiwan.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Hardware"><a href="projects/suspension-design.html"><span class="eyebrow">Hardware</span><strong>Double-wishbone suspension</strong><span class="summary">Led design and fabrication of the TH07 suspension and anti-roll system.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li id="hanoi-project" data-area="Control"><a href="projects/tower-of-hanoi.html"><span class="eyebrow">Control</span><strong>Tower of Hanoi</strong><span class="summary">Executed a puzzle solution on a four-axis robot arm with jerk-limited trajectories.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Estimation"><a href="projects/imu-panorama.html"><span class="eyebrow">Estimation</span><strong>IMU panorama reconstruction</strong><span class="summary">Estimated camera orientation and stitched a panorama from RGB frames.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Planning"><a href="projects/door-key-planning.html"><span class="eyebrow">Planning</span><strong>Door and key planning</strong><span class="summary">Solved seven fixed maps and 36 variable layouts using dynamic programming.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Hardware"><a href="projects/cmos-mems.html"><span class="eyebrow">Hardware</span><strong>CMOS-MEMS resonators</strong><span class="summary">Studied how changes in beam geometry affect the measured frequency response.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+        <li data-area="Applications"><a href="projects/oncare.html"><span class="eyebrow">Applications</span><strong>OnCare workflow prototype</strong><span class="summary">Tested consent and visit requests across three interfaces with simulated services.</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></li>
+      </ul>
+    </section>
+    <section id="zero-to-one" class="section field" aria-labelledby="customer">
+      <p class="eyebrow kicker">Customer work / Taiwan</p>
+      <div><h2 id="customer">RFID inventory for an electronics warehouse</h2>
+      <p>I led customer interviews and tested handheld RFID readers on site. Tags near metal were easy to miss. I proposed a phased rollout using handheld and fixed readers, prepared the quote and modeled potential ROI from labor savings and lower inventory losses.</p></div>
+    </section>
+    <section id="contact" class="section contact" aria-labelledby="get-in-touch">
+      <img src="images/portfolio/michael-yu.webp" width="136" height="136" alt="Cheng-Han (Michael) Yu" loading="lazy">
+      <div><h2 id="get-in-touch">Get in touch</h2><a class="email" href="mailto:chy084@ucsd.edu">chy084@ucsd.edu <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+      <div class="actions"><a href="https://github.com/michaelyuuu">GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/cheng-han-yu0968/">LinkedIn <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="data/Cheng%20Han%20Yu_Resume_robotics.pdf">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+    </section>
+  </main>
+  <footer class="site-foot shell"><small>© 2026 Cheng-Han Yu</small><a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a></footer>
 </body>
 </html>

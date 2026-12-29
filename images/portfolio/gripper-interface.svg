@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430" width="1040" height="430" role="img" aria-labelledby="title desc">
+  <title id="title">Calibrating a cable-driven surgical gripper</title>
+  <desc id="desc">A servo drives the gripper through cables. Comparing observed jaw motion with the intended motion guides adjustments to the servo command mapping. This is a conceptual illustration.</desc>
+  <style>
+    text { font: 600 25px system-ui, sans-serif; letter-spacing: -0.4px; fill: #102c32; text-anchor: middle }
+    .feedback { font-size: 21px; font-weight: 500; fill: #076d62 }
+    @media (max-width: 650px) { text { font-size: 31px } .feedback { font-size: 29px } }
+    @media (max-width: 440px) { text { font-size: 36px } .feedback { font-size: 32px } }
+    .extension { display: none }
+    @media (min-width: 651px) { .extension { display: inline } }
+    .edge { stroke: #102c32; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+    .fine { stroke: #65847e; stroke-width: 1.6 }
+    .axis { stroke: #83a19a; stroke-width: 1.5; stroke-dasharray: 16 6 3 6 }
+    .drive { stroke: #076d62; stroke-width: 5; stroke-linecap: round }
+    .motion { stroke: #d85e26; stroke-width: 4; stroke-linecap: round }
+  </style>
+  <defs>
+    <g id="jaw" class="edge">
+      <path d="M781 188 902 137 Q920 129 940 132 L966 137 960 151 926 151 829 211 793 218Z" fill="#dce9e4"/>
+      <path d="m825 179 84-35 10 0-75 43Z" fill="#f4f5f0" class="fine"/>
+      <path d="M927 146h35m-29 0 2 4m6-4 2 4m6-4 2 4" class="fine"/>
+    </g>
+    <g id="fastener" class="edge" stroke-width="2">
+      <circle r="6" fill="#f4f5f0" stroke-width="2"/>
+      <path d="m-2.5 2.5 5-5" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="1040" height="430" fill="#f4f5f0"/>
+  <text x="181" y="67">Servo input</text>
+  <text x="494" y="67">Cable drive</text>
+  <text x="842" y="67">Gripper motion</text>
+
+  <g fill="none">
+    <!-- Servo housing and cutaway of the transmission. -->
+    <g class="edge">
+      <path d="M88 134h156l20 20v128l-20 20H88l-14-14V148Z" fill="#e0e9e5"/>
+      <path d="M74 148H59l-8 8v124l8 8h15" fill="#c7d9d3"/>
+      <path d="M52 170h22m-22 16h22m-22 16h22m-22 16h22m-22 16h22m-22 16h22m-22 16h22" class="fine"/>
+      <path d="M264 161h38l30 11h361l46-11h42a57 57 0 0 1 0 114h-42l-46-11H332l-30 11h-38Z" fill="#dce9e4"/>
+      <path d="M264 172h34l31 11h365l43-10h44a45 45 0 0 1 0 90h-44l-43-10H329l-31 11h-34Z" class="fine" fill="#f9faf7"/>
+      <path d="M292 161v114m12-113v112m396-104v96m11-99v102"/>
+      <path d="M353 172v11m0 70v11m319-92v11m0 70v11" class="fine"/>
+      <circle cx="181" cy="218" r="66" fill="#f4f5f0"/>
+      <circle cx="181" cy="218" r="55" class="fine"/>
+      <circle cx="181" cy="218" r="28" fill="#b7d5cd"/>
+    </g>
+    <use href="#fastener" x="97" y="153"/>
+    <use href="#fastener" x="97" y="283"/>
+    <use href="#fastener" x="241" y="153"/>
+    <use href="#fastener" x="241" y="283"/>
+    <use href="#jaw"/>
+    <use href="#jaw" transform="translate(0 436) scale(1 -1)"/>
+    <circle cx="781" cy="218" r="42" class="edge" fill="#e0e9e5"/>
+    <circle cx="781" cy="218" r="21" class="fine" fill="#b7d5cd"/>
+    <path d="M26 218H989M181 125v185m600-170v156" class="axis"/>
+
+    <!-- Cable travel and rotation are schematic. -->
+    <path d="M181 188H781a30 30 0 0 1 0 60H181a30 30 0 0 1 0-60Z" class="drive"/>
+    <path fill="#076d62" d="m498 178 23 10-23 10zm-6 60-23 10 23 10z"/>
+    <g class="edge" fill="#f4f5f0">
+      <circle cx="181" cy="218" r="14"/>
+      <path d="m181 218 8-11"/>
+      <circle cx="781" cy="218" r="9"/>
+    </g>
+    <g class="motion">
+      <path d="M114 119q62-41 129-6M968 162q10 14 10 33m-10 79q10-14 10-33"/>
+    </g>
+    <path fill="#d85e26" d="m239 102 14 17-21-2zM969 188l9 19 9-19zM969 248l9-19 9 19z"/>
+    <!-- Dashed path represents offline calibration. -->
+    <path stroke="#076d62" stroke-width="2.5" stroke-dasharray="7 7" d="M781 300v54q0 20-20 20H722M270 374h-69q-20 0-20-20v-24"/>
+    <path class="extension" fill="none" stroke="#076d62" stroke-width="2.5" stroke-dasharray="7 7" d="M726 374H650M344 374H266"/>
+    <circle cx="781" cy="300" r="5" fill="#076d62"/>
+    <path fill="#076d62" d="m181 316-8 18h16Z"/>
+    <text x="496" y="382" class="feedback">Adjust command mapping</text>
+  </g>
+</svg>

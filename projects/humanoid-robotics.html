@@ -1,57 +1,110 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Dual-arm mobile robot integration, navigation, arm control, operator interface design, and field tests."><link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/humanoid-robotics.html"><title>Humanoid Robotics: Field Integration | Cheng-Han Yu</title><link rel="stylesheet" href="../stylesheet.css"><link rel="stylesheet" href="project.css"></head>
-<body><main class="project-page"><a class="project-back" href="../index.html#humanoid">← Back to portfolio</a><header class="project-hero"><p class="section-eyebrow">HUMANOID ROBOTICS · FIELD INTEGRATION</p><h1>Taking a dual-arm robot into real spaces</h1><p class="project-lede">Mechanical integration, corridor navigation, arm control, operator interface design, and on-site testing.</p><p class="project-meta">Humanoid robotics startup · Dual-arm mobile robot</p></header>
-<section class="project-section humanoid-detail">        <article class="robot-feature">
-          <div class="robot-feature-media">
-            <img src="../media/startup-robotics/robot-platform.webp" alt="Dual-arm mobile robot prototype in a care facility corridor" loading="lazy" decoding="async">
-            <span>Physical prototype</span>
-          </div>
-          <div class="robot-feature-copy">
-            <p class="repo-card-meta">HUMANOID ROBOTICS STARTUP · DUAL-ARM MOBILE ROBOT</p>
-            <h3>Build, integrate, then test in the field.</h3>
-            <p>I integrated the mobile platform and two robot arms, worked on navigation and arm control, designed a first-person operator interface, and tested the physical robot on site.</p>
-            <p>The field clips below show separate trials in a corridor, laundry room, and human interaction setting.</p>
-          </div>
-        </article>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A dual-arm humanoid for care facilities | Cheng-Han Yu</title>
+  <meta name="description" content="In 20 days, I independently designed and integrated an 18-DOF wheeled humanoid using off-the-shelf components. By day 30, it could avoid pedestrians and replan indoor routes.">
+  <meta name="author" content="Cheng-Han Yu">
+  <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/humanoid-robotics.html">
+  <meta property="og:title" content="A dual-arm humanoid for care facilities | Cheng-Han Yu">
+  <meta property="og:description" content="In 20 days, I independently designed and integrated an 18-DOF wheeled humanoid using off-the-shelf components. By day 30, it could avoid pedestrians and replan indoor routes.">
+  <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/humanoid-robotics.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/media/startup-robotics/laundry-room-trial-poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfbf8">
+  <link rel="icon" href="../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../stylesheet.css?v=261229b">
+  <link rel="stylesheet" href="project.css?v=261229b">
+  <script src="../scripts/main.js?v=261229b" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell bar">
+      <a class="brand" href="../index.html#top" aria-label="Michael Yu, home"><img src="../images/portfolio/michael-yu.webp" width="42" height="42" alt="">Michael Yu <span lang="zh-Hant">余承翰</span></a>
+      <nav id="menu" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="button resume" href="../data/Cheng%20Han%20Yu_Resume_robotics.pdf" aria-label="Résumé (PDF)">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button hidden class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+<main class="project-page shell" id="main">
+  <a class="project-back" href="../index.html#humanoid"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to portfolio</a>
+  <header class="project-hero">
+  <p class="section-eyebrow">Ontaru · Field robotics</p>
+  <h1>A dual-arm humanoid for care facilities</h1>
+  <p class="project-lede">In 20 days, I independently designed and integrated an 18-DOF wheeled humanoid using off-the-shelf components. By day 30, it could avoid pedestrians and replan indoor routes.</p>
+  <p class="project-meta">Co-Founder &amp; Chief Engineer · April–October 2026 · ROS 2 · Nav2 · NVIDIA Jetson</p>
+  <div class="project-actions"><a class="project-action project-action--primary" href="#trials">Watch five trials <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="project-action" href="#integration">Read the engineering notes <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</header>
+<section class="prototype">
+  <img src="../media/startup-robotics/robot-platform.webp" alt="Ontaru’s two arms mounted on a wheeled platform at a care facility" width="800" height="1066">
+  <div><h2>What caregivers needed</h2>
+  <p>We initially explored direct patient care. I visited more than 30 care facilities in Japan and the U.S. Regulatory concerns and mixed reactions to direct care led us to focus on repetitive chores. Sorting and folding laundry could give caregivers more time with residents.</p>
+  <p>I led hands-on trials at <strong>5+ facilities</strong>. I mapped unfamiliar spaces, resolved hardware and software issues and guided caregivers through the controls. Their feedback changed how far the arms reached and how the robot moved around people.</p>
+  </div>
 </section>
-<section class="project-section humanoid-detail"><p class="section-eyebrow">FIELD NOTES · FIVE SHORT TRIALS</p><h2>From mobility to useful interaction</h2><p>These separate clips trace the steps from moving through a building to operating around laundry equipment, folding clothing, and engaging with a person. The final clip shows the operator interface behind the trials.</p>
-      <div class="startup-clips" aria-label="Robot field demonstrations">
+<section id="trials" class="project-section">
+  <h2>Five field trials</h2>
+  <p>Each clip shows a separate test. We used teleoperation to explore manipulation tasks, including how the arms could handle clothing.</p>
+  <div class="startup-clips" aria-label="Robot field demonstrations">
         <figure class="startup-clip">
           <video controls playsinline preload="none" poster="../media/startup-robotics/corridor-navigation-poster.webp" aria-label="Dual-arm mobile robot moving through a building corridor">
             <source src="../media/startup-robotics/corridor-navigation.mp4" type="video/mp4">
             Your browser does not support this video.
           </video>
-          <figcaption><strong>01 / Corridor navigation</strong><span>The integrated platform moving through a building corridor.</span></figcaption>
+          <figcaption><strong>01 / Navigation</strong><span>The mobile base moves through a building.</span></figcaption>
         </figure>
         <figure class="startup-clip">
           <video controls playsinline preload="none" poster="../media/startup-robotics/laundry-room-trial-poster.webp?v=20261111-recut" aria-label="Dual-arm mobile robot operating beside laundry machines">
             <source src="../media/startup-robotics/laundry-room-trial.mp4?v=20261111-recut" type="video/mp4">
             Your browser does not support this video.
           </video>
-          <figcaption><strong>02 / Laundry-room operation</strong><span>Dual-arm motion tested on site beside laundry equipment.</span></figcaption>
+          <figcaption><strong>02 / Laundry room</strong><span>Testing arm reach next to a washing machine.</span></figcaption>
         </figure>
         <figure class="startup-clip">
           <video controls playsinline preload="none" poster="../media/startup-robotics/cloth-folding-poster.webp" aria-label="Dual-arm robot folding clothes on a sofa">
             <source src="../media/startup-robotics/cloth-folding-demo.mp4" type="video/mp4">
             Your browser does not support this video.
           </video>
-          <figcaption><strong>03 / Cloth-folding trial</strong><span>Coordinated arm motion to manipulate clothing on a sofa.</span></figcaption>
+          <figcaption><strong>03 / Folding trial</strong><span>Using both arms to handle a piece of clothing.</span></figcaption>
         </figure>
         <figure class="startup-clip">
           <video controls playsinline preload="none" poster="../media/startup-robotics/human-interaction-trial-poster.webp?v=20261111-recut" aria-label="Robot facing a person during a human interaction trial">
             <source src="../media/startup-robotics/human-interaction-trial.mp4?v=20261111-recut" type="video/mp4">
             Your browser does not support this video.
           </video>
-          <figcaption><strong>04 / Face-to-face interaction</strong><span>A person and robot in a conversation trial.</span></figcaption>
+          <figcaption><strong>04 / Interaction</strong><span>A face-to-face interaction trial with the robot.</span></figcaption>
         </figure>
         <figure class="startup-clip startup-clip--interface">
           <video controls playsinline preload="none" poster="../media/startup-robotics/operator-view-poster.webp" aria-label="First-person robot operator interface showing a camera feed and drive controls">
             <source src="../media/startup-robotics/operator-view.mp4" type="video/mp4">
             Your browser does not support this video.
           </video>
-          <figcaption><strong>05 / First-person operator view</strong><span>Camera feedback, drive and head controls, and an emergency stop in one interface.</span></figcaption>
+          <figcaption><strong>05 / Operator view</strong><span>I designed this interface to put the camera feed, drive controls, head controls and emergency stop in one view.</span></figcaption>
         </figure>
       </div>
 </section>
-<nav class="project-footer" aria-label="Project navigation"><a href="../index.html#humanoid">← All portfolio work</a></nav></main></body></html>
+<section class="project-section" id="integration">
+  <h2>Two integration problems I fixed</h2>
+<div class="project-intro-grid">
+  <section class="project-panel"><h3>Why the robot kept its route</h3><p>The depth camera detected obstacles that the LiDAR missed. The global planner still treated the route as clear. I wrote a Python node to feed those observations into Nav2’s global costmap so the robot could plan a different route.</p></section>
+  <section class="project-panel"><h3>Two arms, two different frames</h3><p>I integrated the motor SDK for 100 Hz dual-arm teleoperation. After a dropped frame, the recorder could pair one arm’s current reading with the other arm’s previous reading. I changed the recorder to clear both readings together and added a regression test.</p></section>
+</div></section><section class="project-section text-block"><h2>Preparing for the next site</h2><p>I wrote a script to run 69 offline SLAM tests with pytest, including checks for stale sensor readings. I also wrote a Jetson setup guide and a pre-demo checklist so the team could repeat the setup at each facility.</p></section>
+  <nav class="project-footer" aria-label="Project navigation">
+    <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
+    <a href="torque-vectoring.html">Next · Torque vectoring for a four-motor racecar <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  </nav>
+</main>
+  <footer class="site-foot shell"><small>© 2026 Cheng-Han Yu</small><a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a></footer>
+</body>
+</html>

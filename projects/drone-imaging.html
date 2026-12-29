@@ -1,107 +1,105 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Interactive 3D and thermal visualization for aerial inspection."><link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/drone-imaging.html"><title>Drone Imaging: SkyScope | Cheng-Han Yu</title><link rel="stylesheet" href="../stylesheet.css?v=20261111-ortho-zoom"><link rel="stylesheet" href="project.css"></head>
-<body><main class="project-page"><a class="project-back" href="../index.html#skyscope">← Back to portfolio</a><header class="project-hero"><p class="section-eyebrow">SKYSCOPE / SCOPEC · DRONE IMAGING</p><h1>Making aerial inspection data explorable</h1><p class="project-lede">I built browser tools for exploring reconstructed buildings and reviewing aligned RGB and thermal drone imagery.</p><p class="project-meta">Drone imaging · 3D reconstruction · Thermal visualization · Interactive viewer</p></header>
-<section class="project-section skyscope-section skyscope-detail">      <div class="skyscope-story">
-        <div class="skyscope-copy">
-          <p class="repo-card-meta">MY CONTRIBUTION</p>
-          <h3>From raw outputs to a usable view</h3>
-          <p>I developed the SkyScope browser viewer for importing and inspecting 3D models, aligning image layers, and comparing RGB and thermal views across capture times. I also built a drone orthomosaic review tool: users can swipe between aligned RGB and thermal maps, open matching closeups, mark suspected defects, record severity and notes, and export annotations as GeoJSON.</p>
-          <p>The wider inspection concept connected 3D pre-inspection, flight planning, infrared capture, analysis, and reporting. The reconstruction pipeline and business plan were team efforts; both browser tools and their revisions are directly traceable to my commits.</p>
-          <div class="skyscope-steps" aria-label="Inspection workflow">
-            <span>Aerial capture</span><span>3D reconstruction</span><span>RGB + thermal fusion</span><span>Interactive inspection</span>
-          </div>
-        </div>
-      </div>
-      <figure class="skyscope-ortho-showcase">
-        <div class="skyscope-ortho-visuals">
-          <div class="skyscope-ortho-main">
-            <img src="../media/skyscope/aerial-orthomosaic-full.png" alt="Full-resolution aerial orthomosaic of the inspected building and surroundings" loading="lazy" decoding="async">
-            <span class="skyscope-ortho-focus" aria-hidden="true"></span>
-          </div>
-          <div class="skyscope-ortho-side">
-            <div class="skyscope-ortho-flight" aria-hidden="true">
-              <svg viewBox="0 0 90 62" fill="none"><path d="M20 27h50M34 25l-8-13m30 13 8-13M35 34l-8 13m28-13 8 13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="45" cy="30" r="10" stroke="currentColor" stroke-width="3"/><circle cx="21" cy="11" r="8" stroke="currentColor" stroke-width="3"/><circle cx="69" cy="11" r="8" stroke="currentColor" stroke-width="3"/><circle cx="21" cy="50" r="8" stroke="currentColor" stroke-width="3"/><circle cx="69" cy="50" r="8" stroke="currentColor" stroke-width="3"/></svg>
-              <span>DRONE CAPTURE · RGB DETAIL</span>
-            </div>
-            <svg class="skyscope-ortho-detail" viewBox="2018 1320 644 515" role="img" aria-label="Drone capture detail of the roof seam and adjacent road, cropped from the RGB aerial mosaic">
-              <image href="../media/skyscope/aerial-orthomosaic-full.png" width="3776" height="3568" />
-            </svg>
-          </div>
-        </div>
-      </figure>
-      <div class="skyscope-demo-heading">
-        <div>
-          <p class="repo-card-meta">SAME BUILDING · TWO IMAGE TYPES</p>
-          <h3>Roof detail in RGB and thermal</h3>
-        </div>
-      </div>
-      <div class="skyscope-roof-pair" aria-label="Approximate RGB and thermal roof comparison">
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finding façade defects from a single drone flight | Cheng-Han Yu</title>
+  <meta name="description" content="I integrated a thermal camera and built a viewer that pairs thermal and visible-light photos from one flight. Inspectors can trace a hot spot to a specific part of the building and mark it for follow-up.">
+  <meta name="author" content="Cheng-Han Yu">
+  <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/drone-imaging.html">
+  <meta property="og:title" content="Finding façade defects from a single drone flight | Cheng-Han Yu">
+  <meta property="og:description" content="I integrated a thermal camera and built a viewer that pairs thermal and visible-light photos from one flight. Inspectors can trace a hot spot to a specific part of the building and mark it for follow-up.">
+  <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/drone-imaging.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/media/skyscope/thermal-viewer-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfbf8">
+  <link rel="icon" href="../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../stylesheet.css?v=261229b">
+  <link rel="stylesheet" href="project.css?v=261229b">
+  <script src="../scripts/main.js?v=261229b" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell bar">
+      <a class="brand" href="../index.html#top" aria-label="Michael Yu, home"><img src="../images/portfolio/michael-yu.webp" width="42" height="42" alt="">Michael Yu <span lang="zh-Hant">余承翰</span></a>
+      <nav id="menu" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="button resume" href="../data/Cheng%20Han%20Yu_Resume_robotics.pdf" aria-label="Résumé (PDF)">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button hidden class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+<main class="project-page shell" id="main">
+  <a class="project-back" href="../index.html#skyscope"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to portfolio</a>
+  <header class="project-hero">
+  <p class="section-eyebrow">Ontaru · SkyScope aerial inspection</p>
+  <h1>Finding façade defects from a single drone flight</h1>
+  <p class="project-lede">I integrated a thermal camera and built a viewer that pairs thermal and visible-light photos from one flight. Inspectors can trace a hot spot to a specific part of the building and mark it for follow-up.</p>
+  <p class="project-meta">2026 · RGB and thermal imagery · COLMAP · 3D Gaussian Splatting</p>
+  <div class="project-actions"><a class="project-action project-action--primary" href="#demo">Watch the inspection demo <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a><a class="project-action" href="#model">Explore the 3D model <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a></div>
+</header>
+<section class="project-section" id="demo">
+  <h2>Reviewing a suspected defect</h2>
+  <p>In the inspection tool I built, an inspector can swipe between aligned maps, open matching closeups, mark a location, add severity and notes, and export the annotations as GeoJSON.</p>
+<figure class="project-visual"><video controls playsinline preload="none" poster="../media/skyscope/ortho-annotation-poster.jpg" aria-label="Recorded RGB and thermal orthomosaic comparison with manual defect annotations">
+          <source src="../media/skyscope/ortho-annotation-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video.
+        </video><figcaption>Recorded demonstration of my RGB and thermal map comparison tool.</figcaption></figure>
+</section>
+<section class="project-section">
+  <h2>Two views of the same roof</h2>
+  <p>The seam and the adjacent road help locate the same area in both views. The colors show relative thermal contrast. An inspector still needs to verify the cause.</p>
+  <div class="skyscope-roof-pair" aria-label="Approximate RGB and thermal roof comparison">
         <figure>
           <svg viewBox="2018 1320 644 515" role="img" aria-label="RGB roof region cropped from the full aerial orthomosaic, showing the roof seam and adjacent road">
-            <image href="../media/skyscope/aerial-orthomosaic-full.png" width="3776" height="3568" />
+            <image href="../media/skyscope/aerial-orthomosaic.jpg" width="3776" height="3568"></image>
           </svg>
-          <figcaption><strong>Drone capture</strong></figcaption>
+          <figcaption><strong>RGB detail from the stitched aerial map</strong></figcaption>
         </figure>
         <figure>
           <img src="../media/skyscope/thermal-roof-closeup-apr07.png" alt="Drone thermal closeup of the same roof area, showing the roof seam and adjacent road in a purple-orange palette" loading="lazy" decoding="async">
           <figcaption><strong>Thermal drone closeup</strong></figcaption>
         </figure>
       </div>
-      <div class="skyscope-demo-heading">
-        <div>
-          <p class="repo-card-meta">WORKING INSPECTION TOOL</p>
-          <h3>Review RGB and thermal aerial imagery</h3>
-          <p>This recorded demo shows the orthomosaic review tool I built for comparing aligned aerial views and recording inspection observations.</p>
-        </div>
-      </div>
-      <figure class="skyscope-video-card skyscope-video-card--featured">
-        <video controls playsinline preload="none" poster="../media/skyscope/ortho-annotation-poster.jpg" aria-label="Recorded RGB and thermal orthomosaic comparison with manual defect annotations">
-          <source src="../media/skyscope/ortho-annotation-demo.mp4" type="video/mp4">
-          Your browser does not support embedded video.
-        </video>
-        <figcaption><strong>RGB + thermal inspection tool</strong><span>Swipe between aligned aerial images, inspect matching closeups, and mark suspected defects with notes and severity. Thermal colors show relative contrast, not absolute temperature.</span></figcaption>
-      </figure>
-      <div class="skyscope-demo-heading">
-        <div>
-          <p class="repo-card-meta">FLIGHT TO INSPECTION</p>
-          <h3>From an aerial route to a usable view</h3>
-          <p>Camera GPS positions from an April 7 DJI thermal capture show the actual overhead scan pattern before the reconstruction results.</p>
-        </div>
-      </div>
-      <div class="skyscope-video-grid" aria-label="Flight and inspection context">
-        <figure class="skyscope-video-card">
-          <div class="skyscope-route-plan"><img src="../media/skyscope/drone-capture-track-apr07.svg" alt="Top-down plot of 285 actual geotagged DJI thermal camera positions, joined in capture order; north points right" loading="lazy"></div>
-          <figcaption><strong>Actual camera capture positions</strong><span>285 geotagged frames recorded over 6 minutes on April 7, 2026. Lines connect photo positions in time order; they do not show continuous flight telemetry or verified autonomy. <a href="../media/skyscope/drone-capture-positions-apr07.geojson" download>Download GPS positions (GeoJSON)</a></span></figcaption>
-        </figure>
-        <figure class="skyscope-video-card">
-          <video controls playsinline preload="none" poster="../media/skyscope/thermal-viewer-poster.jpg" aria-label="SkyScope 3D building viewer with a temperature filter">
+  <div class="project-actions"><a href="../media/skyscope/aerial-orthomosaic-full.png">Full-resolution aerial map (11 MB) ↗</a></div>
+</section>
+<section class="project-section">
+  <h2>From flight data to a 3D inspection</h2>
+  <p>Our team reconstructed a sports arena and a 13-story university dormitory as digital twin prototypes. We used COLMAP to estimate camera poses and 3D Gaussian Splatting to render new viewpoints. I built the browser viewer to explore the reconstruction and mark suspected defects in 3D.</p>
+  <div class="project-gallery">
+  <figure class="project-visual"><img src="../media/skyscope/drone-capture-track-apr07.svg" alt="Overhead map of the 285 capture positions from an April 7 flight" decoding="async"><figcaption>The April 7 capture recorded 285 geotagged frames in six minutes. Lines join photo locations in time order. <a href="../media/skyscope/drone-capture-positions-apr07.geojson" download>Download locations (GeoJSON)</a></figcaption></figure><figure class="project-visual"><video controls playsinline preload="none" poster="../media/skyscope/thermal-viewer-poster.jpg" aria-label="SkyScope 3D building viewer with a temperature filter">
             <source src="../media/skyscope/thermal-viewer-demo.mp4" type="video/mp4">
             Your browser does not support embedded video.
-          </video>
-          <figcaption><strong>Thermal inspection interface</strong><span>A recorded prototype demonstrates temperature filtering and building-level inspection in 3D.</span></figcaption>
-        </figure>
-      </div>
-      <div class="skyscope-demo-heading">
-        <div>
-          <p class="repo-card-meta">INTERACTIVE 3D RESULT</p>
-          <h3>Explore a building reconstruction</h3>
-          <p>Drag to rotate, scroll or pinch to zoom. This retained thermal-color reconstruction shows the building and its surroundings in 3D.</p>
-        </div>
-        <div class="skyscope-controls" role="group" aria-label="3D model controls">
-          <button type="button" class="skyscope-reset" id="skyscope-reset">Reset view</button>
-        </div>
-      </div>
-      <div class="skyscope-viewer-shell">
-        <iframe id="skyscope-model" src="../skyscope-splat-viewer.html?v=7" title="Interactive thermal-color 3D reconstruction of a building from SkyScope project data" loading="lazy" allow="fullscreen"></iframe>
-        <p id="skyscope-model-status" class="skyscope-status" role="status" aria-live="polite">Thermal-color building reconstruction · drag to rotate</p>
-      </div>
-      <div class="skyscope-after-demo">
-        <div class="skyscope-note">
-          <h3>What this represents</h3>
-          <p>This is an interactive 3D scene reconstruction with thermal visualization: a foundation for spatial inspection and a digital-twin prototype. It is not a predictive AI world model; no learned dynamics or future-state simulation are shown here.</p>
-          <p>The interactive scene is a Gaussian-splat reconstruction from a retained thermal project capture. It shows visualized inspection data, not a measured or validated digital twin. Original geometry and imagery are preserved separately.</p>
-        </div>
-      </div>
+          </video><figcaption>My prototype viewer for reviewing a building in 3D with thermal filters.</figcaption></figure>
+  </div>
 </section>
-<nav class="project-footer" aria-label="Project navigation"><a href="../index.html#skyscope">← All portfolio work</a></nav></main><script src="../scripts/skyscope-viewer.js?v=20261111-skyscope-4" defer></script></body></html>
+<section id="model" class="project-section">
+  <h2>Interactive reconstruction</h2>
+  <p>Explore a thermal-color Gaussian splat from a project capture. Drag to rotate and scroll or pinch to zoom.</p>
+  <div class="model-box">
+    <img src="../media/skyscope/thermal-viewer-poster.jpg" alt="Preview of the thermal inspection tool" loading="lazy">
+    <a id="load-scene" class="button" href="../skyscope-splat-viewer.html?v=8">Load 3D scene · 13 MB</a>
+    <iframe hidden id="skyscope-model" title="Interactive thermal reconstruction of a building" allow="fullscreen"></iframe>
+  </div>
+  <div class="model-tools"><span id="skyscope-model-status" role="status">The 3D scene requires WebGL.</span>
+    <button id="skyscope-reset" type="button" class="project-action" hidden>Reset view</button>
+    <a href="../skyscope-splat-viewer.html?v=8" target="_blank" rel="noopener">Full screen ↗</a>
+  </div>
+</section>
+<script src="../scripts/skyscope-viewer.js?v=261229b" defer></script>
+  <nav class="project-footer" aria-label="Project navigation">
+    <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
+    <a href="dvrk-tool-integration.html">Next · A da Vinci gripper for a Unitree humanoid <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  </nav>
+</main>
+  <footer class="site-foot shell"><small>© 2026 Cheng-Han Yu</small><a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a></footer>
+</body>
+</html>

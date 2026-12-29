@@ -1,16 +1,38 @@
-document.addEventListener('DOMContentLoaded', () => {
+(() => {
   const viewer = document.getElementById('skyscope-model');
   const status = document.getElementById('skyscope-model-status');
   const reset = document.getElementById('skyscope-reset');
-  if (!viewer || !status || !reset) return;
-
+  const load = document.getElementById('load-scene');
+  const poster = document.querySelector('.model-box img');
+  let timer;
+  function unavailable() {
+    clearTimeout(timer);
+    reset.hidden = viewer.hidden = true;
+    poster.hidden = load.hidden = false;
+    load.textContent = 'Retry 3D scene';
+    status.textContent = 'Unable to load the model. The recorded demo above is still available.';
+    viewer.removeAttribute('src');
+  }
+  load.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    poster.hidden = load.hidden = true;
+    viewer.hidden = false;
+    status.textContent = 'Loading the 3D reconstruction…';
+    viewer.src = load.href;
+    viewer.focus({preventScroll: true});
+    timer = setTimeout(unavailable, 60000);
+  });
   reset.addEventListener('click', () => {
-    viewer.contentWindow?.postMessage({ type: 'skyscope-reset' }, window.location.origin);
+    viewer.contentWindow?.postMessage({type:'skyscope-reset'},location.origin);
   });
-
-  window.addEventListener('message', (event) => {
-    if (event.origin !== window.location.origin || event.source !== viewer.contentWindow || !event.data) return;
-    if (event.data.type === 'skyscope-loaded') status.textContent = 'Thermal-color building reconstruction · drag to rotate';
-    if (event.data.type === 'skyscope-error') status.textContent = 'The 3D scene could not load. Please refresh the page.';
+  window.addEventListener('message', event => {
+    if (event.origin !== location.origin || event.source !== viewer.contentWindow || !event.data) return;
+    if (event.data.type === 'skyscope-loaded') {
+      clearTimeout(timer);
+      reset.hidden = false;
+      status.textContent = 'Drag to rotate. Scroll or pinch to zoom.';
+    }
+    if (event.data.type === 'skyscope-error') unavailable();
   });
-});
+})();

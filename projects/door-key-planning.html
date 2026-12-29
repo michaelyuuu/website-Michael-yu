@@ -1,11 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A grid-world robot must collect a key, unlock a door, and reach a goal across fixed and changing maps."><link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/door-key-planning.html">
-<title>Door-Key Planning with Dynamic Programming | Cheng-Han Yu</title><link rel="stylesheet" href="../stylesheet.css"><link rel="stylesheet" href="project.css"></head>
-<body><main class="project-page"><a class="project-back" href="../index.html#projects">← Back to portfolio</a>
-<header class="project-hero"><p class="section-eyebrow">ECE 276B · DECISION MAKING</p><h1>Door-Key Planning with Dynamic Programming</h1><p class="project-lede">A grid-world robot must collect a key, unlock a door, and reach a goal across fixed and changing maps.</p><p class="project-meta">UC San Diego · ECE 276B · Dynamic programming · Value iteration · MiniGrid</p><div class="project-actions"><a class="project-action project-action--primary" href="https://github.com/michaelyuuu/ECE-276B_Door-Key-Planning" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a></div></header>
-<figure class="project-visual"><img src="../images/projects/details/door-key-10x10.gif" alt="Animated robot solving a variable 10 by 10 Door-Key map" loading="lazy" decoding="async"><figcaption>One variable 10×10 map: the robot follows a generated key-door-goal policy.</figcaption></figure>
-<div class="project-intro-grid"><section class="project-panel"><h2>The project</h2><p>The policy accounts for position, heading, key possession, and door state. For variable layouts, a larger state representation lets one policy handle multiple generated configurations.</p></section><section class="project-panel"><h2>How it works</h2><ol class="project-steps"><li>Model forward motion, turns, key pickup, and door unlocking as state transitions.</li><li>Run value iteration to minimize cumulative action cost.</li><li>Replay the resulting policies across fixed maps and 36 variable 10×10 maps.</li></ol></section></div>
-<section class="project-section"><h2>See the evidence</h2><div class="project-gallery"><figure class="project-visual"><img src="../images/projects/details/door-key-5x5.gif" alt="Animated 5 by 5 Door-Key run" loading="lazy" decoding="async"><figcaption>Known 5×5 layout with key pickup and door unlocking.</figcaption></figure><figure class="project-visual"><img src="../images/projects/details/door-key-8x8.gif" alt="Animated 8 by 8 Door-Key run" loading="lazy" decoding="async"><figcaption>A larger fixed layout tests how the policy changes with map geometry.</figcaption></figure></div></section>
-<nav class="project-footer" aria-label="Project navigation"><a href="../index.html#projects">← All portfolio work</a><a href="https://github.com/michaelyuuu/ECE-276B_Door-Key-Planning" target="_blank" rel="noopener noreferrer">View code on GitHub ↗</a></nav>
-</main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Door-Key planning in MiniGrid | Cheng-Han Yu</title>
+  <meta name="description" content="I used dynamic programming to solve 43 layouts in which a robot must collect a key, unlock a door and reach its goal.">
+  <meta name="author" content="Cheng-Han Yu">
+  <link rel="canonical" href="https://michaelyuuu.github.io/website-Michael-yu/projects/door-key-planning.html">
+  <meta property="og:title" content="Door-Key planning in MiniGrid | Cheng-Han Yu">
+  <meta property="og:description" content="I used dynamic programming to solve 43 layouts in which a robot must collect a key, unlock a door and reach its goal.">
+  <meta property="og:url" content="https://michaelyuuu.github.io/website-Michael-yu/projects/door-key-planning.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://michaelyuuu.github.io/website-Michael-yu/images/portfolio/michael-yu.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#fbfbf8">
+  <link rel="icon" href="../images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" href="../images/favicon/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/inter-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="../stylesheet.css?v=261229b">
+  <link rel="stylesheet" href="project.css?v=261229b">
+  <script src="../scripts/main.js?v=261229b" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell bar">
+      <a class="brand" href="../index.html#top" aria-label="Michael Yu, home"><img src="../images/portfolio/michael-yu.webp" width="42" height="42" alt="">Michael Yu <span lang="zh-Hant">余承翰</span></a>
+      <nav id="menu" aria-label="Main">
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="button resume" href="../data/Cheng%20Han%20Yu_Resume_robotics.pdf" aria-label="Résumé (PDF)">Résumé <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      <button hidden class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+<main class="project-page shell" id="main">
+  <a class="project-back" href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Back to portfolio</a>
+  <header class="project-hero"><p class="section-eyebrow">ECE 276B · DECISION MAKING</p>
+<h1>Door-Key planning in MiniGrid</h1>
+<p class="project-lede">I used dynamic programming to solve 43 layouts in which a robot must collect a key, unlock a door and reach its goal.</p>
+<p class="project-meta">UC San Diego · ECE 276B · Dynamic programming · Value iteration · MiniGrid</p>
+<div class="project-actions"><a class="project-action project-action--primary" href="https://github.com/michaelyuuu/ECE-276B_Door-Key-Planning" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a></div></header>
+<figure class="project-visual"><img src="../images/projects/details/door-key-10x10.gif" alt="Animated robot solving a variable 10 by 10 Door-Key map" loading="lazy" decoding="async"><figcaption>A 10×10 run using the shared policy for variable layouts.</figcaption></figure>
+<div class="project-intro-grid">
+<section class="project-panel"><h2>One policy for changing layouts</h2>
+<p>On a fixed map, the robot tracks its position, heading, key possession and door state. Adding the key and goal locations and the state of both doors let one policy handle all 36 variable layouts.</p></section><section class="project-panel"><h2>Planning and replay</h2>
+<ol class="project-steps">
+<li>Model forward motion, turning, key pickup and unlocking as state transitions.</li>
+<li>Use value iteration to minimize cumulative action cost.</li>
+<li>Replay the policies on seven fixed maps and 36 variable 10×10 maps.</li>
+</ol></section>
+</div>
+<section class="project-section"><h2>Fixed layouts</h2>
+<div class="project-gallery">
+<figure class="project-visual"><img src="../images/projects/details/door-key-5x5.gif" alt="Animated 5 by 5 Door-Key run" loading="lazy" decoding="async"><figcaption>Key pickup and door unlocking in a 5×5 grid.</figcaption></figure><figure class="project-visual"><img src="../images/projects/details/door-key-8x8.gif" alt="Animated 8 by 8 Door-Key run" loading="lazy" decoding="async"><figcaption>The policy accounts for the wall and door positions on the 8×8 map.</figcaption></figure>
+</div></section>
+  <nav class="project-footer" aria-label="Project navigation">
+    <a href="../index.html#projects"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7-7-7 7 7 7"/></svg> Project index</a>
+    <a href="cmos-mems.html">Next · Tuning CMOS-MEMS resonators <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+  </nav>
+</main>
+  <footer class="site-foot shell"><small>© 2026 Cheng-Han Yu</small><a href="#top">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V4m7 7-7-7-7 7"/></svg></a></footer>
+</body>
+</html>

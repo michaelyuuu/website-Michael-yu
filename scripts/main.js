@@ -1,142 +1,104 @@
-// ===== SECTION SCROLL OBSERVER =====
-    window.addEventListener('DOMContentLoaded', () => {
-      const navLinks = [...document.querySelectorAll('.side-nav a.nav-link')];
-      const navSections = [...document.querySelectorAll('section[id], header[id]')]
-        .filter(section => navLinks.some(link => link.getAttribute('href') === `#${section.id}`));
-
-      function updateActiveNav() {
-        const readingLine = window.scrollY + Math.min(window.innerHeight * 0.3, 220);
-        let activeSection = navSections[0];
-        for (const section of navSections) {
-          if (section.offsetTop <= readingLine) activeSection = section;
-        }
-        navLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === `#${activeSection?.id}`);
-        });
-      }
-
-      window.addEventListener('scroll', updateActiveNav, { passive: true });
-      window.addEventListener('resize', updateActiveNav);
-      updateActiveNav();
-
-      // ===== SMOOTH SCROLL FOR NAVIGATION LINKS =====
-      document.querySelectorAll('.side-nav a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const targetId = this.getAttribute('href').substring(1);
-          const targetSection = document.getElementById(targetId);
-
-          if (targetSection) {
-            // Get the position of the target section
-            const targetPosition = targetSection.offsetTop;
-
-            // Smooth scroll to the target position
-            window.scrollTo({
-              top: targetPosition - 20, // Add small offset for better visibility
-              behavior: 'smooth'
-            });
-
-            // Update active state
-            navLinks.forEach(link => link.classList.remove('active'));
-            this.classList.add('active');
-          }
-        });
-      });
-    });
-
-    // ===== MODAL & KEYBOARD FUNCTIONALITY =====
-    // Store the element that triggered the modal for focus restoration
-    let lastFocusedElement = null;
-    let previousBodyOverflow = '';
-
-    function openModal(modalId) {
-      lastFocusedElement = document.activeElement;
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      previousBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      modal.inert = false;
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.querySelectorAll(':scope > *').forEach((element) => {
-        if (element !== modal) element.inert = true;
-      });
-      modal.style.display = 'flex';
-
-      // Focus the close button for accessibility
-      setTimeout(() => {
-        const closeButton = modal.querySelector('.modal-close');
-        if (closeButton) closeButton.focus();
-      }, 100);
+(() => {
+  const one = selector => document.querySelector(selector);
+  const menu = one("#menu");
+  const toggle = one(".menu-toggle");
+  const setMenu = open => {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.hidden = false;
+  document.documentElement.classList.add("enhanced");
+  toggle.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("open"));
+    if (menu.classList.contains("open")) menu.querySelector("a").focus({preventScroll: true});
+  });
+  document.addEventListener("click", e => { if (!toggle.contains(e.target)) setMenu(false); });
+  document.addEventListener("focusin", e => {
+    if (!menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
     }
-
-    function closeModal(event, modalId) {
-      if (event.target.classList.contains('modal-overlay')) {
-        forceCloseModal(modalId);
-      }
+  });
+  matchMedia("(max-width:800px)").addEventListener("change", () => setMenu(false));
+  document.addEventListener("play", e => {
+    if (e.target.tagName === "VIDEO") {
+      document.querySelectorAll("video").forEach(v => { if (v !== e.target) v.pause(); });
     }
+  }, true);
 
-    function forceCloseModal(modalId) {
-      const modal = document.getElementById(modalId);
-      if (!modal) return;
-      modal.style.display = 'none';
-      modal.setAttribute('aria-hidden', 'true');
-      modal.inert = true;
-      document.body.querySelectorAll(':scope > *').forEach((element) => {
-        if (element !== modal) element.inert = false;
-      });
-      document.body.style.overflow = previousBodyOverflow;
-
-      // Restore focus to the element that opened the modal
-      if (lastFocusedElement) {
-        lastFocusedElement.focus();
-        lastFocusedElement = null;
-      }
+  const video = one("#trial");
+  if (!video) return;
+  const filters = one(".filters");
+  const rows = [...document.querySelectorAll("[data-area]")];
+  function filter(name) {
+    for (const button of filters.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.filter === name));
     }
-
-    // Keyboard support for interactive cards
-    function handleCardKeyPress(event, modalId) {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        openModal(modalId);
-      }
+    rows.forEach(row => { row.hidden = name !== "All" && name !== row.dataset.area; });
+    const total = rows.filter(row => !row.hidden).length;
+    one("#result-count").textContent = total + (total === 1 ? " project" : " projects");
+  }
+  filters.hidden = false;
+  filters.addEventListener("click", e => { if (e.target.dataset.filter) filter(e.target.dataset.filter); });
+  window.addEventListener("hashchange", () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.hidden && target.dataset.area) {
+      filter("All");
+      target.scrollIntoView();
     }
-
-    // Global keyboard event listener for ESC key
-    document.addEventListener('keydown', function(event) {
-      if (event.key === 'Escape') {
-        // Find all open modals and close them
-        const openModals = document.querySelectorAll('.modal-overlay[style*="display: flex"]');
-        openModals.forEach(modal => {
-          forceCloseModal(modal.id);
-        });
-      }
-    });
-
-    // Trap focus within modal when open
-    document.addEventListener('keydown', function(event) {
-      if (event.key !== 'Tab') return;
-
-      const openModal = document.querySelector('.modal-overlay[style*="display: flex"]');
-      if (!openModal) return;
-
-      const focusableElements = openModal.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      );
-
-      if (focusableElements.length === 0) return;
-
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-
-      if (event.shiftKey) {
-        if (document.activeElement === firstElement) {
-          event.preventDefault();
-          lastElement.focus();
-        }
-      } else {
-        if (document.activeElement === lastElement) {
-          event.preventDefault();
-          firstElement.focus();
-        }
-      }
-    });
+  });
+  const path = "media/startup-robotics/";
+  const clips = [
+    ["laundry-room-trial", "Laundry room trial", "0:12"],
+    ["corridor-navigation", "Indoor navigation", "0:13"],
+    ["cloth-folding-demo", "Cloth folding", "0:16", "cloth-folding"],
+    ["human-interaction-trial", "Human interaction", "0:16"],
+    ["operator-view", "Operator view", "0:23"]
+  ];
+  let current = 0;
+  const play = one(".play");
+  const arrows = one(".arrows");
+  const count = one(".count");
+  const fallback = one(".no-js");
+  function ready() {
+    play.hidden = false;
+    video.controls = false;
+    fallback.hidden = true;
+  }
+  function select(offset) {
+    current = (current + offset + clips.length) % clips.length;
+    const [file, caption, length, poster] = clips[current];
+    video.pause();
+    ready();
+    video.poster = path + (poster || file) + "-poster.webp";
+    video.src = path + file + ".mp4";
+    video.querySelector("a").href = video.src;
+    video.setAttribute("aria-label", caption);
+    video.load();
+    count.textContent = "0" + (current + 1) + " / 05";
+    one(".clip-label strong").textContent = caption;
+    one(".time").textContent = length;
+    play.setAttribute("aria-label", "Play " + caption.toLowerCase());
+  }
+  ready();
+  arrows.hidden = count.hidden = false;
+  arrows.firstElementChild.addEventListener("click", () => select(-1));
+  arrows.lastElementChild.addEventListener("click", () => select(1));
+  play.addEventListener("click", async () => {
+    const at = current;
+    play.hidden = true;
+    video.controls = true;
+    video.focus({preventScroll:true});
+    try { await video.play(); }
+    catch (error) {
+      if (current === at && error.name !== "AbortError") fallback.hidden = false;
+    }
+  });
+  video.addEventListener("ended", () => {
+    video.load();
+    ready();
+  });
+})();
